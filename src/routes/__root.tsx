@@ -19,7 +19,7 @@ import { Ga4 } from "@/components/site/ga4";
 import { META_DOMAIN_VERIFICATION } from "@/lib/meta-pixel";
 import { captureUtm } from "@/lib/leads";
 import { localeFromPath } from "@/lib/i18n";
-import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, OG_IMAGE, SITE_URL } from "@/lib/site";
+import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, OG_IMAGE, AREAS_ATENDIDAS, WHATSAPP_NUMBER, SITE_URL } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -97,19 +97,36 @@ const ORGANIZACAO = {
   founder: { "@type": "Person", name: "Jefferson Scarabotto" },
   // Cidades primeiro: o Google usa areaServed para associar a empresa às
   // buscas locais ("contabilidade em Santo André"), que são as alcançáveis.
-  areaServed: [
-    ...[
-      "Santo André",
-      "São Bernardo do Campo",
-      "São Caetano do Sul",
-      "Diadema",
-      "Mauá",
-      "Ribeirão Pires",
-      "Rio Grande da Serra",
-    ].map((name) => ({ "@type": "City", name })),
-    { "@type": "State", name: "São Paulo" },
-    { "@type": "Country", name: "Brasil" },
-  ],
+  areaServed: AREAS_ATENDIDAS,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Santo André",
+    addressRegion: "SP",
+    addressCountry: "BR",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "contato@keystone-contabilidade.com",
+    url: `${SITE_URL}/contato`,
+  },
+  ...(WHATSAPP_NUMBER ? { telephone: `+${WHATSAPP_NUMBER}` } : {}),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Serviços da Keystone",
+    itemListElement: [
+      ["Keystone Vigia", "keystone-vigia"],
+      ["Contabilidade mensal", "contabilidade-mensal"],
+      ["BPO financeiro", "bpo-financeiro"],
+      ["Fiscal e planejamento tributário", "fiscal-e-tributario"],
+      ["Folha de pagamento e eSocial", "departamento-pessoal"],
+      ["Abertura de empresas", "abertura-de-empresas"],
+      ["Controladoria", "gestao-e-indicadores"],
+    ].map(([name, slug]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, url: `${SITE_URL}/servicos/${slug}` },
+    })),
+  },
   availableLanguage: ["pt-BR", "en"],
   knowsAbout: [
     "Contabilidade",
@@ -148,6 +165,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:alt", content: "Keystone: contabilidade e controladoria para PMEs" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: "Keystone: contabilidade, BPO financeiro e controladoria" },
       ...(GOOGLE_SITE_VERIFICATION
         ? [{ name: "google-site-verification", content: GOOGLE_SITE_VERIFICATION }]
         : []),

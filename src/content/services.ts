@@ -114,15 +114,15 @@ function build(o: {
       {
         kind: "problems",
         eyebrow: "Quando procurar",
-        title: "Sinais de que você precisa de",
-        titleEm: "ajuda aqui",
+        title: "Sinais de que você precisa de ajuda com",
+        titleEm: o.name.toLowerCase(),
         items: o.problems,
       },
       {
         kind: "features",
         eyebrow: "O que fazemos",
-        title: "O que está",
-        titleEm: "incluído",
+        title: "O que está incluído em",
+        titleEm: o.name.toLowerCase(),
         items: o.includes,
       },
       {
@@ -145,7 +145,7 @@ function build(o: {
         eyebrow: "Dúvidas frequentes",
         title: "Perguntas sobre",
         titleEm: o.name.toLowerCase(),
-        items: o.faq,
+        items: [...o.faq, faqCusto, faqCidade],
       },
     ],
     cta: o.cta,
@@ -158,12 +158,22 @@ const proposta = {
     "Conte o regime, o número de funcionários e o faturamento médio. Respondemos com proposta em até 1 dia útil.",
 };
 
+const faqCidade: Faq = {
+  q: "Vocês atendem minha cidade?",
+  a: "Atendemos Santo André, o ABC e a Grande São Paulo, e empresas de outras cidades pelo atendimento online.",
+};
+
+const faqCusto: Faq = {
+  q: "Quanto custa?",
+  a: "Depende do regime, do volume e do escopo. Envie os dados básicos da empresa e respondemos com proposta em até 1 dia útil.",
+};
+
 export const services: ServiceContent[] = [
   {
     slug: "keystone-vigia",
-    seoTitle: "Keystone Vigia: Controle de Vencimentos | Keystone",
+    seoTitle: "Controle de Vencimentos e Obrigações da Empresa | Keystone Vigia",
     seoDescription:
-      "Assinatura mensal que acompanha alvarás, certidões, certificado digital, obrigações fiscais e folha, com alertas de 60 a 7 dias antes de cada vencimento.",
+      "Não perca prazo de imposto, alvará ou certidão. Santo André, ABC, Grande SP e online. Peça o diagnóstico.",
     kicker: "Serviço de entrada",
     name: "Keystone Vigia",
     titlePrefix: "Keystone Vigia:",
@@ -237,6 +247,15 @@ export const services: ServiceContent[] = [
             a: "Não. O Vigia pode ser contratado sozinho ou combinado com BPO financeiro, fiscal e folha, controladoria e consultoria de reforma tributária.",
           },
           {
+            q: "Quanto custa o Keystone Vigia?",
+            a: "O plano Essencial custa R$ 297 por mês, o Profissional R$ 597 por mês e o Regulado a partir de R$ 997 por mês. A implantação começa em R$ 997.",
+          },
+          {
+            q: "O Vigia substitui meu contador?",
+            a: "Não. O Vigia acompanha vencimentos e obrigações; a escrituração contábil e as demonstrações continuam com o seu contador ou com o serviço de contabilidade da Keystone.",
+          },
+          faqCidade,
+          {
             q: "O Vigia garante que não haverá multa?",
             a: "Não. O serviço reduz o risco de um prazo passar despercebido, mas o resultado também depende do envio de documentos, do pagamento das guias e dos órgãos responsáveis.",
           },
@@ -252,13 +271,13 @@ export const services: ServiceContent[] = [
   },
   build({
     slug: "contabilidade-mensal",
-    seoTitle: "Contabilidade Mensal para PMEs | Keystone",
+    seoTitle: "Contabilidade Mensal para Empresas | Keystone",
     seoDescription:
-      "Escrituração, balancete, demonstrações e obrigações acessórias em dia, com relatórios que você consegue ler. Para empresas do Simples e do Lucro Presumido.",
+      "Contabilidade mensal para Simples e Presumido. Santo André, ABC, Grande SP e online. Peça sua proposta.",
     kicker: "Contabilidade",
     name: "Contabilidade Mensal",
     titlePrefix: "Contabilidade",
-    titleAccent: "mensal",
+    titleAccent: "mensal para empresas",
     heroDescription:
       "Escrituração, balancete, demonstrações e obrigações acessórias em dia e relatórios que você consegue ler. Para empresas do Simples Nacional e do Lucro Presumido.",
     problems: [
@@ -337,13 +356,13 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "abertura-de-empresas",
-    seoTitle: "Abertura de Empresas: CNPJ, CNAE e Regime | Keystone",
+    seoTitle: "Abrir CNPJ e Sair do MEI | Keystone",
     seoDescription:
-      "Abrimos sua empresa com o tipo societário, o CNAE e o regime tributário certos, e cuidamos de CNPJ, inscrições e licenças até ela poder faturar.",
+      "Abertura de empresa e saída do MEI. Santo André, ABC, Grande SP e online. Peça sua proposta.",
     kicker: "Abertura e legalização",
     name: "Abertura de Empresas",
     titlePrefix: "Abertura de",
-    titleAccent: "empresas",
+    titleAccent: "empresas e CNPJ",
     heroDescription:
       "Escolhemos o tipo societário, a atividade (CNAE) e o regime tributário certos para a sua operação, e cuidamos de CNPJ, inscrições e licenças até a empresa poder faturar.",
     problems: [
@@ -416,13 +435,13 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "alteracao-e-encerramento",
-    seoTitle: "Alteração Contratual e Baixa de Empresa | Keystone",
+    seoTitle: "Alterar Contrato Social ou Fechar Empresa | Keystone",
     seoDescription:
-      "Entrada e saída de sócios, mudança de endereço, atividade ou capital e baixa de empresas, com regularização fiscal para não deixar pendências no seu nome.",
+      "Alteração contratual e baixa de CNPJ. Santo André, ABC, Grande SP e online. Peça sua proposta.",
     kicker: "Legalização",
     name: "Alteração e Encerramento de Empresas",
     titlePrefix: "Alteração e",
-    titleAccent: "encerramento",
+    titleAccent: "encerramento de empresa",
     heroDescription:
       "Entrada e saída de sócios, mudança de endereço, de atividade ou de capital, e baixa de empresas, com regularização fiscal para que a empresa não deixe pendências em seu nome.",
     problems: [
@@ -492,13 +511,13 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "bpo-financeiro",
-    seoTitle: "BPO Financeiro: Contas, Conciliação e DRE | Keystone",
+    seoTitle: "Terceirizar o Financeiro: BPO Financeiro | Keystone",
     seoDescription:
-      "Contas a pagar e a receber, conciliação bancária, fluxo de caixa e DRE gerencial feitos por nós, para você saber quanto tem e quanto sobra no fim do mês.",
+      "BPO financeiro: contas a pagar e receber. Santo André, ABC, Grande SP e online. Peça sua proposta.",
     kicker: "BPO financeiro",
     name: "BPO Financeiro",
-    titlePrefix: "BPO",
-    titleAccent: "financeiro",
+    titlePrefix: "BPO financeiro:",
+    titleAccent: "contas a pagar e receber",
     heroDescription:
       "Contas a pagar e a receber, conciliação bancária, fluxo de caixa e DRE gerencial feitos por nós, para você saber quanto tem em caixa, quanto vai entrar e quanto sobra no fim do mês.",
     problems: [
@@ -560,6 +579,10 @@ export const services: ServiceContent[] = [
         a: "Não necessariamente. Trabalhamos com o que você já usa e sugerimos mudanças só se houver ganho claro.",
       },
       {
+        q: "Preciso trocar de contador para contratar o BPO financeiro?",
+        a: "Não. O BPO financeiro pode ser contratado sozinho, e a contabilidade pode continuar com o seu contador atual.",
+      },
+      {
         q: "BPO substitui a contabilidade?",
         a: "Não. São serviços diferentes e complementares. Quando feitos pela mesma equipe, os dados fluem sem retrabalho.",
       },
@@ -568,9 +591,9 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "fiscal-e-tributario",
-    seoTitle: "Fiscal e Planejamento Tributário | Keystone",
+    seoTitle: "Imposto da Empresa e Planejamento Tributário | Keystone",
     seoDescription:
-      "Apuração de impostos, notas fiscais e obrigações acessórias, com análise do regime que custa menos para a sua empresa, hoje e na reforma tributária.",
+      "Apuração de impostos e análise de regime. Santo André, ABC, Grande SP e online. Peça um diagnóstico.",
     kicker: "Fiscal e tributário",
     name: "Fiscal e Planejamento Tributário",
     titlePrefix: "Fiscal e",
@@ -647,13 +670,13 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "departamento-pessoal",
-    seoTitle: "Departamento Pessoal e Folha de Pagamento | Keystone",
+    seoTitle: "Folha de Pagamento e eSocial | Keystone",
     seoDescription:
-      "Admissão, folha de pagamento, férias, 13º, rescisão e eSocial feitos por nós, para contratar com segurança e evitar autuações trabalhistas.",
+      "Folha, férias, 13º, rescisão e eSocial. Santo André, ABC, Grande SP e online. Peça sua proposta.",
     kicker: "Departamento pessoal",
     name: "Departamento Pessoal e Folha",
-    titlePrefix: "Departamento pessoal e",
-    titleAccent: "folha",
+    titlePrefix: "Departamento pessoal,",
+    titleAccent: "folha e eSocial",
     heroDescription:
       "Admissão, folha de pagamento, férias, 13º, rescisão e eSocial feitos por nós, para você contratar com segurança e evitar autuações trabalhistas e previdenciárias.",
     problems: [
@@ -723,13 +746,13 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "regularizacao-fiscal",
-    seoTitle: "Regularização Fiscal e Parcelamento de Dívidas | Keystone",
+    seoTitle: "Certidão Negativa e Regularização de Dívidas | Keystone",
     seoDescription:
-      "Declarações em atraso, débitos, intimações e malha fina: levantamos a situação real, negociamos parcelamentos e recuperamos as certidões da empresa.",
+      "Pendências fiscais, parcelamento e certidões. Santo André, ABC, Grande SP e online. Peça um diagnóstico.",
     kicker: "Regularização",
     name: "Regularização Fiscal e Parcelamentos",
-    titlePrefix: "Regularização",
-    titleAccent: "fiscal",
+    titlePrefix: "Regularização fiscal e",
+    titleAccent: "certidão negativa",
     heroDescription:
       "Declarações em atraso, débitos, intimações e malha fina. Levantamos a situação real, negociamos parcelamentos quando existirem e recuperamos certidões para a empresa voltar a operar sem travas.",
     problems: [
@@ -800,9 +823,9 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "imposto-de-renda",
-    seoTitle: "Imposto de Renda para Sócios e Profissionais | Keystone",
+    seoTitle: "Imposto de Renda para Sócios | Keystone",
     seoDescription:
-      "Declaração anual, carnê-leão, ganho de capital e renda dos sócios organizados, para o que sai da empresa e o que entra na pessoa física baterem.",
+      "IRPF, carnê-leão e ganho de capital. Santo André, ABC, Grande SP e online. Peça sua proposta.",
     kicker: "Pessoa física e sócios",
     name: "Imposto de Renda para Sócios e Profissionais",
     titlePrefix: "Imposto de renda para",
@@ -873,13 +896,13 @@ export const services: ServiceContent[] = [
   }),
   build({
     slug: "gestao-e-indicadores",
-    seoTitle: "Gestão Financeira, Precificação e Indicadores | Keystone",
+    seoTitle: "Saber se a Empresa Dá Lucro: Controladoria | Keystone",
     seoDescription:
-      "Orçamento, precificação, ponto de equilíbrio e acompanhamento mensal para empresas que querem usar a contabilidade para decidir, não só para cumprir obrigação.",
+      "Controladoria, precificação e indicadores. Santo André, ABC, Grande SP e online. Peça sua proposta.",
     kicker: "Gestão financeira",
     name: "Gestão e Indicadores",
-    titlePrefix: "Gestão e",
-    titleAccent: "indicadores",
+    titlePrefix: "Controladoria:",
+    titleAccent: "saber se a empresa dá lucro",
     heroDescription:
       "Orçamento, precificação, ponto de equilíbrio e acompanhamento mensal para empresas que querem usar a contabilidade para decidir, e não só para cumprir obrigação.",
     problems: [

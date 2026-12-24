@@ -73,9 +73,9 @@ function schema() {
 export const Route = createFileRoute("/trocar-de-contabilidade")({
   head: () => ({
     ...seo("/trocar-de-contabilidade", {
-      title: "Trocar de Contabilidade Sem Perder Prazo | Keystone",
+      title: "Trocar de Contador sem Parar a Empresa | Keystone",
       description:
-        "Troca de contador assistida: comunicação com a contabilidade atual, repasse de histórico fiscal e transição sem obrigação perdida. Diagnóstico inicial sem custo.",
+        "Troque de contador com transição acompanhada. Santo André, ABC, Grande SP e online. Peça um diagnóstico.",
       ogTitle: "Trocar de Contabilidade — Keystone",
     }),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(schema()) }],

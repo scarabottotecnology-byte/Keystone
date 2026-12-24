@@ -8,9 +8,9 @@ import { seo } from "@/lib/site";
 export const Route = createFileRoute("/diagnostico")({
   head: () =>
     seo("/diagnostico", {
-      title: "Diagnóstico de Maturidade Financeira Grátis | Keystone",
+      title: "Diagnóstico Financeiro Grátis da Empresa | Keystone",
       description:
-        "Avalie em 3 minutos a maturidade financeira da sua empresa: score de 0 a 100, classificação e recomendações práticas para caixa, custos e gestão.",
+        "Faça o diagnóstico da maturidade financeira da sua empresa. Santo André, ABC, Grande SP e online.",
       ogDescription: "Avalie em 3 minutos o grau de maturidade financeira da sua empresa.",
     }),
   component: DiagnosticoPage,

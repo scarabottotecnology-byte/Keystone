@@ -8,20 +8,35 @@ import { Fundador } from "@/components/site/fundador";
 import { ContactForm } from "@/components/site/contact-form";
 import { ParaQuem } from "@/components/site/para-quem";
 import { Metodologia } from "@/components/site/metodologia";
-import { Faq } from "@/components/site/faq";
+import { Faq, faqs } from "@/components/site/faq";
 import { SiteFooter } from "@/components/site/site-footer";
 import { seo } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    seo("/", {
-      title: "Keystone | Contabilidade, BPO Financeiro e Controladoria",
+  head: () => ({
+  ...seo("/", {
+      title: "Contabilidade para Pequenas e Médias Empresas | Keystone",
       description:
-        "Contabilidade, fiscal, folha e BPO financeiro com controladoria de verdade: DRE gerencial, custos e orçamento para PMEs do Simples e do Lucro Presumido.",
+        "Contabilidade, fiscal, folha e BPO financeiro. Santo André, ABC, Grande SP e online. Peça sua proposta.",
       ogTitle: "Keystone | Contabilidade e Controladoria",
       ogDescription:
         "Contabilidade em dia e números para decidir. Peça sua proposta em até 1 dia útil.",
     }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
+  }),
   component: Landing,
 });
 

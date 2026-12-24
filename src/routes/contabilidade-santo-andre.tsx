@@ -10,7 +10,7 @@ import {
   ServiceStepGrid,
   ServiceFaqList,
 } from "@/components/site/service-page";
-import { SITE_URL, absoluteUrl, seo } from "@/lib/site";
+import { SITE_URL, WHATSAPP_NUMBER, absoluteUrl, seo } from "@/lib/site";
 
 // Página local: um escritório novo não disputa "contabilidade" no Brasil
 // inteiro, mas consegue a primeira página em buscas com cidade
@@ -30,6 +30,10 @@ const CIDADES_ABC = [
 ];
 
 const faq = [
+  {
+    q: "Quanto custa um escritório de contabilidade em Santo André?",
+    a: "Depende do regime, do número de notas e de funcionários e dos serviços contratados. Mande os dados básicos e respondemos com proposta em até 1 dia útil.",
+  },
   {
     q: "A Keystone atende empresas de Santo André e do ABC?",
     a: "Sim. A Keystone foi fundada em Santo André e atende empresas de todo o ABC Paulista: Santo André, São Bernardo do Campo, São Caetano do Sul, Diadema, Mauá, Ribeirão Pires e Rio Grande da Serra. O atendimento é digital, então empresas de outras cidades também podem ser atendidas.",
@@ -91,9 +95,9 @@ function schema() {
 export const Route = createFileRoute("/contabilidade-santo-andre")({
   head: () => ({
     ...seo(PATH, {
-      title: "Contabilidade em Santo André e ABC | Keystone",
+      title: "Contabilidade em Santo André | BPO Financeiro e Controladoria | Keystone",
       description:
-        "Escritório de contabilidade em Santo André para empresas do ABC: contabilidade, abertura de empresa, fiscal, folha e BPO financeiro. Simples e Presumido.",
+        "Contabilidade, abertura de CNPJ, folha e BPO financeiro. Santo André, ABC, Grande SP e online. Peça proposta.",
       ogTitle: "Contabilidade em Santo André e ABC Paulista — Keystone",
     }),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(schema()) }],
@@ -139,6 +143,10 @@ function ContabilidadeSantoAndrePage() {
           <ServiceFeatureGrid
             items={[
               {
+                title: "Keystone Vigia",
+                desc: "Controle de vencimentos: alvará, licença sanitária, certidão negativa, certificado digital e prazos de imposto.",
+              },
+              {
                 title: "Contabilidade mensal",
                 desc: "Fechamento, balancete e demonstrações no prazo, com leitura gerencial do resultado.",
               },
@@ -165,7 +173,15 @@ function ContabilidadeSantoAndrePage() {
             ]}
           />
           <p className="mt-10 text-center text-[15px] text-cream-dim">
-            Veja todos os <Link to="/servicos" className="text-gold underline">serviços</Link>{" "}
+            Conheça o{" "}
+            <Link to="/servicos/$slug" params={{ slug: "keystone-vigia" }} className="text-gold underline">
+              Keystone Vigia
+            </Link>{" "}
+            e o{" "}
+            <Link to="/servicos/$slug" params={{ slug: "bpo-financeiro" }} className="text-gold underline">
+              BPO financeiro
+            </Link>
+            . Veja todos os <Link to="/servicos" className="text-gold underline">serviços</Link>{" "}
             ou como funciona a{" "}
             <Link to="/trocar-de-contabilidade" className="text-gold underline">
               troca de contabilidade
@@ -178,7 +194,7 @@ function ContabilidadeSantoAndrePage() {
           eyebrow="Região atendida"
           title="Atendemos todo o"
           titleEm="ABC Paulista"
-          intro={`${CIDADES_ABC.join(", ")}. O atendimento é digital, com documentos e reuniões online, então a distância não atrasa nada.`}
+          intro={`${CIDADES_ABC.join(", ")}. Em Santo André, de Utinga e Santa Terezinha ao Centro, Jardim, Campestre, Vila Assunção e Vila Bastos. Também atendemos a Grande São Paulo e outras cidades online.`}
         >
           <ServiceStepGrid
             steps={[
@@ -218,6 +234,18 @@ function ContabilidadeSantoAndrePage() {
                 Conte sobre sua empresa. Retornamos em até 24 horas úteis.
               </p>
             </div>
+            {WHATSAPP_NUMBER ? (
+              <div className="mt-8 text-center">
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Quero uma proposta de contabilidade.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold"
+                >
+                  Chamar no WhatsApp
+                </a>
+              </div>
+            ) : null}
             <div className="mt-10">
               <LeadForm
                 origem="Contabilidade Santo André"

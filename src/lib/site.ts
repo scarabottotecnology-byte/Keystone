@@ -5,6 +5,23 @@ import { alternatePath, localeFromPath } from "@/lib/i18n";
 // indexar o endereço errado.
 export const SITE_URL = "https://keystone-contabilidade.com";
 
+// WhatsApp comercial no formato 5511999999999. Vazio: nenhum botão aparece.
+export const WHATSAPP_NUMBER: string = "";
+
+export const AREAS_ATENDIDAS = [
+  ...[
+    "Santo André",
+    "São Bernardo do Campo",
+    "São Caetano do Sul",
+    "Diadema",
+    "Mauá",
+    "Ribeirão Pires",
+    "Rio Grande da Serra",
+  ].map((name) => ({ "@type": "City", name })),
+  { "@type": "AdministrativeArea", name: "Grande São Paulo" },
+  { "@type": "Country", name: "Brasil" },
+];
+
 // Hosts antigos ou alternativos que devem redirecionar (301) para SITE_URL,
 // para não haver conteúdo duplicado entre domínios.
 export const REDIRECT_HOSTS = ["keystone-phi.vercel.app", "www.keystone-contabilidade.com"];

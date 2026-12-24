@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import { Reveal } from "@/components/site/reveal";
 
-const faqs = [
+export const faqs = [
   {
     q: "Vocês atendem quais tipos de empresa?",
     a: "Empresas do Simples Nacional e do Lucro Presumido, com foco em agências de emprego, agências de marketing, escritórios de engenharia e de advocacia. Atendemos outros segmentos de serviços sob consulta.",
@@ -14,6 +14,10 @@ const faqs = [
   {
     q: "Posso trocar de contador sem problemas?",
     a: "Sim. Cuidamos da troca: solicitamos os arquivos ao contador anterior, assumimos as obrigações e conferimos pendências antes da primeira entrega.",
+  },
+  {
+    q: "Vocês atendem minha cidade?",
+    a: "Atendemos Santo André, o ABC e a Grande São Paulo, e empresas de outras cidades pelo atendimento online.",
   },
   {
     q: "Como funciona o atendimento?",
