@@ -41,10 +41,17 @@ export function ServiceHero({
           {title} <em className="italic text-gold">{titleAccent}</em>
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream-dim">{description}</p>
-        <Link to={cta.to} className="btn-gold mt-9">
-          {cta.label}
-          <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
-        </Link>
+        {cta.to.startsWith("#") ? (
+          <a href={cta.to} className="btn-gold mt-9">
+            {cta.label}
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+          </a>
+        ) : (
+          <Link to={cta.to} className="btn-gold mt-9">
+            {cta.label}
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+          </Link>
+        )}
       </div>
     </section>
   );
@@ -232,6 +239,24 @@ export function ServiceCTA({
   );
 }
 
+export function ServicePlanGrid({
+  plans,
+}: {
+  plans: { name: string; price: string; desc: string }[];
+}) {
+  return (
+    <div className="grid gap-px bg-border-sub sm:grid-cols-2 lg:grid-cols-4">
+      {plans.map((plan) => (
+        <div key={plan.name} className="bg-navy-card p-8">
+          <h3 className="text-[11px] uppercase tracking-[0.2em] text-cream-mute">{plan.name}</h3>
+          <p className="mt-4 font-display text-2xl font-medium text-gold">{plan.price}</p>
+          <p className="mt-3 text-[13px] leading-relaxed text-cream-dim">{plan.desc}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Renderiza as seções de uma página de serviço na ordem em que vêm do conteúdo. */
 export function ServiceSections({ sections }: { sections: ServiceSectionContent[] }) {
   return (
@@ -249,6 +274,20 @@ export function ServiceSections({ sections }: { sections: ServiceSectionContent[
               tone={tone}
             >
               <ServiceProblemList items={section.items} />
+            </ServiceSection>
+          );
+        }
+        if (section.kind === "plans") {
+          return (
+            <ServiceSection
+              key={section.title}
+              eyebrow={section.eyebrow}
+              title={section.title}
+              titleEm={section.titleEm}
+              intro={section.intro}
+              tone={tone}
+            >
+              <ServicePlanGrid plans={section.plans} />
             </ServiceSection>
           );
         }

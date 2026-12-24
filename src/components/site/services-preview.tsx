@@ -9,11 +9,13 @@ import {
   ShieldCheck,
   UserRound,
   LineChart,
+  BellRing,
   ArrowRight,
 } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 
 const services = [
+  { slug: "keystone-vigia", Icon: BellRing, name: "Keystone Vigia — Conformidade e Vencimentos", desc: "Serviço de entrada: vigiamos vencimentos e obrigações da empresa. Contrate sozinho ou combinado com os demais." },
   { slug: "contabilidade-mensal", Icon: BookOpenCheck, name: "Contabilidade mensal", desc: "Escrituração, balancete, demonstrações e obrigações acessórias." },
   { slug: "abertura-de-empresas", Icon: Building2, name: "Abertura de empresas", desc: "Regime, CNAE, contrato social, CNPJ, inscrições e alvarás até você poder faturar." },
   { slug: "alteracao-e-encerramento", Icon: DoorClosed, name: "Alteração e encerramento", desc: "Entrada e saída de sócios, mudanças cadastrais e baixa sem pendências." },
@@ -47,7 +49,7 @@ export function ServicesPreview() {
 
         <RevealGroup className="mt-16 grid gap-px bg-border-sub md:grid-cols-2 lg:grid-cols-3">
           {services.map(({ slug, Icon, name, desc }) => (
-            <RevealItem key={slug} className="bg-navy-card">
+            <RevealItem key={slug} className={`bg-navy-card ${slug === "keystone-vigia" ? "md:col-span-2 lg:col-span-3" : ""}`}>
               <Link
                 to="/servicos/$slug"
                 params={{ slug }}

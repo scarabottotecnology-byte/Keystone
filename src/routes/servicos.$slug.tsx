@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { getService } from "@/content/services";
+import { LeadForm } from "@/components/site/lead-form";
 import { ServiceHero, ServiceSections, ServiceCTA } from "@/components/site/service-page";
 import { SITE_URL, absoluteUrl, seo } from "@/lib/site";
 import type { ServiceContent } from "@/content/services";
@@ -96,6 +97,7 @@ function ServiceDetail() {
       <SiteHeader />
       <main>
         <ServiceHero
+          cta={service.leadForm ? { label: service.leadForm.submitLabel, to: "#diagnostico-vigia" } : undefined}
           kicker={service.kicker}
           title={service.titlePrefix}
           titleAccent={service.titleAccent}
@@ -104,7 +106,33 @@ function ServiceDetail() {
 
         <ServiceSections sections={service.sections} />
 
-        <ServiceCTA title={service.cta.title} description={service.cta.description} />
+        {service.leadForm ? (
+          <section id="diagnostico-vigia" className="border-t border-border-sub bg-navy-mid py-24">
+            <div className="mx-auto max-w-2xl px-8">
+              <h2 className="section-title text-center">
+                <em>{service.cta.title}</em>
+              </h2>
+              <p className="mb-10 mt-5 text-center text-[15px] leading-relaxed text-cream-dim">
+                {service.cta.description}
+              </p>
+              <LeadForm
+                origem={service.leadForm.origem}
+                submitLabel={service.leadForm.submitLabel}
+                successTitle="Pedido recebido"
+                successDescription="Entraremos em contato para levantar os dados do diagnóstico."
+                fields={[
+                  { name: "nome", label: "Nome completo", type: "text", required: true },
+                  { name: "email", label: "E-mail", type: "email", required: true },
+                  { name: "empresa", label: "Empresa", type: "text", required: true },
+                  { name: "telefone", label: "Telefone / WhatsApp", type: "tel", required: true },
+                  { name: "mensagem", label: "Setor e regime tributário", type: "text" },
+                ]}
+              />
+            </div>
+          </section>
+        ) : (
+          <ServiceCTA title={service.cta.title} description={service.cta.description} />
+        )}
       </main>
       <SiteFooter />
     </div>
