@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   UserRound,
   LineChart,
+  BellRing,
   ArrowRight,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -23,12 +24,19 @@ export const Route = createFileRoute("/servicos/")({
         "Contabilidade mensal, abertura e encerramento de empresas, BPO financeiro, fiscal, departamento pessoal, regularização e imposto de renda dos sócios.",
       ogTitle: "Serviços | Keystone Contabilidade",
       ogDescription:
-        "Nove serviços de contabilidade para empresas do Simples Nacional e Lucro Presumido.",
+        "Dez serviços de contabilidade e conformidade para empresas do Simples Nacional e Lucro Presumido.",
     }),
   component: ServicosIndex,
 });
 
 const services = [
+  {
+    slug: "keystone-vigia",
+    Icon: BellRing,
+    name: "Keystone Vigia — Conformidade e Vencimentos",
+    desc: "Serviço de entrada: assinatura mensal que vigia vencimentos e obrigações. Contrate sozinho ou combinado com os demais.",
+    tags: ["Alvarás", "Certidões", "Prazos fiscais", "A partir de R$ 297/mês"],
+  },
   {
     slug: "contabilidade-mensal",
     Icon: BookOpenCheck,
@@ -119,7 +127,9 @@ function ServicosIndex() {
                   key={slug}
                   to="/servicos/$slug"
                   params={{ slug }}
-                  className="group flex flex-col bg-navy-card p-10 transition-colors hover:bg-navy-light"
+                  className={`group flex flex-col bg-navy-card p-10 transition-colors hover:bg-navy-light ${
+                    slug === "keystone-vigia" ? "md:col-span-2 lg:col-span-3" : ""
+                  }`}
                 >
                   <div className="mb-6 flex h-11 w-11 items-center justify-center border border-border transition-colors group-hover:border-gold group-hover:bg-gold-dim">
                     <Icon className="h-5 w-5 text-gold" strokeWidth={1.5} />

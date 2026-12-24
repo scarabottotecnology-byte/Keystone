@@ -51,6 +51,14 @@ export type ServiceSection =
       columns?: 1 | 2;
     }
   | {
+      kind: "plans";
+      eyebrow: string;
+      title: string;
+      titleEm?: string;
+      intro?: string;
+      plans: { name: string; price: string; desc: string }[];
+    }
+  | {
       kind: "faq";
       eyebrow: string;
       title: string;
@@ -71,6 +79,8 @@ export type ServiceContent = {
   seoDescription: string;
   sections: ServiceSection[];
   cta: { title: string; description: string };
+  /** Quando presente, a página termina em um formulário no lugar do botão de diagnóstico. */
+  leadForm?: { origem: string; submitLabel: string };
 };
 
 type Faq = { q: string; a: string };
@@ -149,6 +159,97 @@ const proposta = {
 };
 
 export const services: ServiceContent[] = [
+  {
+    slug: "keystone-vigia",
+    seoTitle: "Keystone Vigia: Controle de Vencimentos | Keystone",
+    seoDescription:
+      "Assinatura mensal que acompanha alvarás, certidões, certificado digital, obrigações fiscais e folha, com alertas de 60 a 7 dias antes de cada vencimento.",
+    kicker: "Serviço de entrada",
+    name: "Keystone Vigia",
+    titlePrefix: "Keystone Vigia:",
+    titleAccent: "conformidade e vencimentos",
+    heroDescription:
+      "Assinatura mensal que vigia os vencimentos e obrigações da empresa e resolve antes de virar multa, bloqueio ou autuação. Para o empresário não precisar lembrar de prazo nenhum. Contrate sozinho ou junto com os demais serviços.",
+    sections: [
+      {
+        kind: "features",
+        eyebrow: "O que vigiamos",
+        title: "O que está",
+        titleEm: "incluído",
+        items: [
+          { title: "Alvará e licença sanitária", desc: "Alvará de funcionamento e licença sanitária." },
+          { title: "Certidões negativas", desc: "Federal, estadual, municipal, trabalhista e FGTS." },
+          { title: "Certificado digital", desc: "Validade do certificado da empresa." },
+          { title: "AVCB", desc: "Auto de vistoria do Corpo de Bombeiros." },
+          { title: "Licenças do setor", desc: "ANVISA, vigilância sanitária e, em farmácia de manipulação, calibrações e POPs." },
+          { title: "Obrigações fiscais mensais", desc: "DAS/PGDAS-D, DCTFWeb, EFD e apurações conforme o regime." },
+          { title: "Reforma tributária", desc: "IBS/CBS, Simples híbrido e prazos de opção e cancelamento." },
+          { title: "Folha e eSocial", desc: "Prazos de envio, FGTS, INSS, 13º e férias." },
+          { title: "Domínio e sistemas", desc: "Domínio, hospedagem e licenças de software críticos." },
+          { title: "Calendário e alertas", desc: "Calendário de obrigações atualizado, com alertas 60, 30, 15 e 7 dias antes." },
+          { title: "Renovações simples", desc: "Protocolo das renovações simples." },
+          { title: "Relatório mensal", desc: "Uma página com a situação de cada vencimento." },
+        ],
+      },
+      {
+        kind: "plans",
+        eyebrow: "Planos",
+        title: "Assinatura mensal,",
+        titleEm: "pelo porte e pelo risco",
+        plans: [
+          { name: "Essencial", price: "R$ 297/mês", desc: "MEI e pequenas empresas do Simples, 1 unidade." },
+          { name: "Profissional", price: "R$ 597/mês", desc: "PME do Simples ou Lucro Presumido, até 20 funcionários." },
+          { name: "Regulado", price: "A partir de R$ 997/mês", desc: "Farmácias de manipulação, saúde, indústria e Lucro Real." },
+          { name: "Implantação", price: "A partir de R$ 997", desc: "Levantamento completo de vencimentos e obrigações." },
+        ],
+      },
+      {
+        kind: "checklist",
+        eyebrow: "Para quem",
+        title: "Feito primeiro para",
+        titleEm: "setores regulados",
+        items: [
+          "Farmácias de manipulação",
+          "Empresas do setor farmacêutico e de saúde",
+          "PMEs em geral",
+        ],
+      },
+      {
+        kind: "steps",
+        eyebrow: "Como funciona",
+        title: "Do levantamento à",
+        titleEm: "rotina",
+        steps: [
+          { title: "Implantação", desc: "Levantamos todos os vencimentos e obrigações da empresa." },
+          { title: "Calendário", desc: "Cada item entra no calendário com data e responsável." },
+          { title: "Alertas", desc: "Avisos 60, 30, 15 e 7 dias antes e protocolo das renovações simples." },
+          { title: "Relatório", desc: "Todo mês, uma página com o que foi feito e o que vem pela frente." },
+        ],
+      },
+      {
+        kind: "faq",
+        eyebrow: "Dúvidas frequentes",
+        title: "Perguntas sobre o",
+        titleEm: "Keystone Vigia",
+        items: [
+          {
+            q: "Preciso contratar outros serviços da Keystone?",
+            a: "Não. O Vigia pode ser contratado sozinho ou combinado com BPO financeiro, fiscal e folha, controladoria e consultoria de reforma tributária.",
+          },
+          {
+            q: "O Vigia garante que não haverá multa?",
+            a: "Não. O serviço reduz o risco de um prazo passar despercebido, mas o resultado também depende do envio de documentos, do pagamento das guias e dos órgãos responsáveis.",
+          },
+        ],
+      },
+    ],
+    cta: {
+      title: "Diagnóstico gratuito dos próximos 90 dias",
+      description:
+        "Peça um diagnóstico gratuito dos vencimentos dos próximos 90 dias da sua empresa.",
+    },
+    leadForm: { origem: "Keystone Vigia", submitLabel: "Pedir diagnóstico gratuito" },
+  },
   build({
     slug: "contabilidade-mensal",
     seoTitle: "Contabilidade Mensal para PMEs | Keystone",
