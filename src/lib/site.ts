@@ -6,7 +6,7 @@ import { alternatePath, localeFromPath } from "@/lib/i18n";
 export const SITE_URL = "https://keystone-contabilidade.com";
 
 // WhatsApp comercial no formato 5511999999999. Vazio: nenhum botão aparece.
-export const WHATSAPP_NUMBER: string = "";
+export const WHATSAPP_NUMBER: string = "5511966198934";
 
 export const AREAS_ATENDIDAS = [
   ...[
