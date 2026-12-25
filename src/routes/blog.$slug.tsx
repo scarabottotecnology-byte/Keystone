@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { getPost, posts } from "@/content/posts";
-import { absoluteUrl, canonical, SITE_URL } from "@/lib/site";
+import { absoluteUrl, canonical, SITE_URL, WHATSAPP_NUMBER } from "@/lib/site";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -17,9 +17,10 @@ export const Route = createFileRoute("/blog/$slug")({
             {
               // Sufixo da marca só quando cabe nos ~60 caracteres que o Google mostra.
               title:
-                loaderData.meta.title.length <= 48
+                loaderData.meta.seoTitle ??
+                (loaderData.meta.title.length <= 48
                   ? `${loaderData.meta.title} | Keystone`
-                  : loaderData.meta.title,
+                  : loaderData.meta.title),
             },
             { name: "description", content: loaderData.meta.description },
             { property: "og:title", content: loaderData.meta.title },
@@ -38,12 +39,45 @@ export const Route = createFileRoute("/blog/$slug")({
                 headline: loaderData.meta.title,
                 description: loaderData.meta.description,
                 datePublished: loaderData.meta.date,
-                author: { "@type": "Person", name: loaderData.meta.author },
+                author: { "@id": `${SITE_URL}/#organizacao` },
                 publisher: { "@id": `${SITE_URL}/#organizacao` },
                 mainEntityOfPage: absoluteUrl(`/blog/${loaderData.meta.slug}`),
                 inLanguage: "pt-BR",
               }),
             },
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  ["Início", "/"],
+                  ["Blog", "/blog"],
+                  [loaderData.meta.title, `/blog/${loaderData.meta.slug}`],
+                ].map(([name, path], i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  name,
+                  item: absoluteUrl(path),
+                })),
+              }),
+            },
+            ...(loaderData.meta.faq
+              ? [
+                  {
+                    type: "application/ld+json",
+                    children: JSON.stringify({
+                      "@context": "https://schema.org",
+                      "@type": "FAQPage",
+                      mainEntity: loaderData.meta.faq.map((f) => ({
+                        "@type": "Question",
+                        name: f.q,
+                        acceptedAnswer: { "@type": "Answer", text: f.a },
+                      })),
+                    }),
+                  },
+                ]
+              : []),
           ],
         }
       : {},
@@ -58,6 +92,37 @@ function formatDate(iso: string) {
     month: "long",
     year: "numeric",
   });
+}
+
+function PostCta({ service, title }: { service: { slug: string; label: string }; title: string }) {
+  return (
+    <aside className="mt-14 border border-border bg-navy-card p-8">
+      <h2 className="font-display text-2xl font-medium text-cream">
+        Quer resolver isso na sua empresa?
+      </h2>
+      <p className="mt-3 text-sm font-light text-cream-dim">
+        Conte sua situação. Respondemos com proposta em até 1 dia útil.
+      </p>
+      <div className="mt-6 flex flex-wrap gap-4">
+        <Link to="/contato" className="btn-gold">
+          {service.label}
+        </Link>
+        {WHATSAPP_NUMBER ? (
+          <a
+            className="btn-ghost"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Li o artigo "${title}" e quero ajuda.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Falar no WhatsApp
+          </a>
+        ) : null}
+        <Link to="/servicos/$slug" params={{ slug: service.slug }} className="btn-ghost">
+          Ver o serviço
+        </Link>
+      </div>
+    </aside>
+  );
 }
 
 function NotFound() {
@@ -85,7 +150,13 @@ function PostPage() {
   const post = getPost(slug);
   if (!post) return <NotFound />;
   const { meta, default: Body } = post;
-  const others = posts.filter((p) => p.meta.slug !== slug).slice(0, 2);
+  // Primeiro os artigos que levam ao mesmo serviço.
+  const sameService = (p: (typeof posts)[number]) =>
+    Number(p.meta.service.slug === meta.service.slug);
+  const others = posts
+    .filter((p) => p.meta.slug !== slug)
+    .sort((a, b) => sameService(b) - sameService(a))
+    .slice(0, 2);
 
   return (
     <div className="min-h-screen bg-navy text-cream">
@@ -126,7 +197,19 @@ function PostPage() {
           <div className="mx-auto max-w-3xl px-8 py-20">
             <div className="post-body text-[16px] leading-[1.85] text-cream-dim">
               <Body />
+              {meta.faq && (
+                <>
+                  <h2>Perguntas frequentes</h2>
+                  {meta.faq.map((f) => (
+                    <div key={f.q}>
+                      <h3>{f.q}</h3>
+                      <p>{f.a}</p>
+                    </div>
+                  ))}
+                </>
+              )}
             </div>
+            <PostCta service={meta.service} title={meta.title} />
           </div>
         </article>
 

@@ -6,6 +6,7 @@ import { LeadForm } from "@/components/site/lead-form";
 import { ServiceHero, ServiceSections, ServiceCTA } from "@/components/site/service-page";
 import { AREAS_ATENDIDAS, SITE_URL, absoluteUrl, seo } from "@/lib/site";
 import type { ServiceContent } from "@/content/services";
+import { posts } from "@/content/posts";
 
 const PAGINAS_DE_PRAZO = [
   "contabilidade-mensal",
@@ -99,12 +100,18 @@ function ServiceNotFound() {
 function ServiceDetail() {
   const service = Route.useLoaderData();
 
+  const artigos = posts.filter((p) => p.meta.service.slug === service.slug).slice(0, 4);
+
   return (
     <div className="min-h-screen bg-navy text-cream">
       <SiteHeader />
       <main>
         <ServiceHero
-          cta={service.leadForm ? { label: service.leadForm.submitLabel, to: "#diagnostico-vigia" } : undefined}
+          cta={
+            service.leadForm
+              ? { label: service.leadForm.submitLabel, to: "#diagnostico-vigia" }
+              : undefined
+          }
           kicker={service.kicker}
           title={service.titlePrefix}
           titleAccent={service.titleAccent}
@@ -116,11 +123,36 @@ function ServiceDetail() {
         {PAGINAS_DE_PRAZO.includes(service.slug) ? (
           <p className="border-t border-border-sub px-8 py-10 text-center text-[15px] text-cream-dim">
             Para não perder prazo de imposto, certidão ou licença, conheça o{" "}
-            <Link to="/servicos/$slug" params={{ slug: "keystone-vigia" }} className="text-gold underline">
+            <Link
+              to="/servicos/$slug"
+              params={{ slug: "keystone-vigia" }}
+              className="text-gold underline"
+            >
               Keystone Vigia
             </Link>
             .
           </p>
+        ) : null}
+
+        {artigos.length > 0 ? (
+          <section className="border-t border-border-sub px-8 py-16">
+            <div className="mx-auto max-w-3xl">
+              <h2 className="font-display text-2xl font-medium text-cream">Leia no blog</h2>
+              <ul className="mt-6 space-y-3 text-[15px]">
+                {artigos.map(({ meta }) => (
+                  <li key={meta.slug}>
+                    <Link
+                      to="/blog/$slug"
+                      params={{ slug: meta.slug }}
+                      className="text-gold underline underline-offset-4"
+                    >
+                      {meta.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
         ) : null}
 
         {service.leadForm ? (

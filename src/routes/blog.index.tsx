@@ -9,11 +9,11 @@ import { seo } from "@/lib/site";
 export const Route = createFileRoute("/blog/")({
   head: () =>
     seo("/blog", {
-      title: "Blog de Contabilidade, Controladoria e Finanças | Keystone",
+      title: "Dúvidas sobre Impostos, Contador e Financeiro | Blog Keystone",
       description:
-        "Artigos práticos sobre contabilidade, controladoria, custos, precificação e gestão financeira para donos e gestores de pequenas e médias empresas.",
+        "Respostas práticas sobre MEI, certidão, certificado digital, troca de contador e financeiro, para empresas do ABC e de todo o Brasil.",
       ogTitle: "Blog Keystone",
-      ogDescription: "Inteligência financeira para líderes que decidem.",
+      ogDescription: "Respostas práticas para quem tem empresa.",
     }),
   component: BlogIndex,
 });
@@ -40,7 +40,7 @@ function BlogIndex() {
       <main>
         <section className="px-8 pb-12 pt-36 lg:pt-48">
           <div className="mx-auto max-w-[1400px]">
-            <span className="eyebrow">Inteligência financeira</span>
+            <span className="eyebrow">Blog Keystone</span>
             <h1
               className="mt-7 font-display text-cream"
               style={{
@@ -50,12 +50,13 @@ function BlogIndex() {
                 letterSpacing: "-0.01em",
               }}
             >
-              Insights para
+              Problemas da sua empresa,
               <br />
-              <em className="italic text-gold-light">líderes financeiros</em>
+              <em className="italic text-gold-light">com solução</em>
             </h1>
             <p className="mt-6 max-w-2xl font-accent text-lg italic text-cream-dim">
-              Artigos práticos sobre FP&A, Controladoria e estratégia financeira para quem decide.
+              Imposto, prazo, certidão, contador e caixa explicados em linguagem direta, com o
+              caminho para resolver.
             </p>
           </div>
         </section>
@@ -159,44 +160,27 @@ function BlogIndex() {
           )}
         </div>
 
-        {/* Newsletter */}
         <section className="border-t border-border-sub bg-navy-mid py-20">
-          <div className="mx-auto grid max-w-[1400px] gap-16 px-8 lg:grid-cols-2 lg:items-center">
-            <div>
-              <span className="eyebrow">Newsletter</span>
-              <h2 className="section-title mt-6" style={{ fontSize: "clamp(32px,4vw,52px)" }}>
-                Inteligência financeira
-                <br />
-                <em>toda semana</em>
-              </h2>
-              <p className="mt-5 text-[15px] font-light text-cream-dim">
-                Uma análise por semana sobre FP&A, controladoria e estratégia financeira. Direto no
-                seu e-mail. Sem spam.
-              </p>
+          <div className="mx-auto max-w-[1400px] px-8">
+            <h2 className="section-title" style={{ fontSize: "clamp(32px,4vw,52px)" }}>
+              Prefere que a gente <em>resolva?</em>
+            </h2>
+            <p className="mt-5 max-w-2xl text-[15px] font-light text-cream-dim">
+              Contabilidade, BPO financeiro, regularização e controle de vencimentos para empresas
+              de Santo André, ABC, Grande São Paulo e online.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/contato" className="btn-gold">
+                Pedir proposta
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link to="/servicos" className="btn-ghost">
+                Ver serviços
+              </Link>
+              <Link to="/diagnostico" className="btn-ghost">
+                Diagnóstico grátis
+              </Link>
             </div>
-            <form
-              className="w-full"
-              onSubmit={(e) => {
-                e.preventDefault();
-              }}
-            >
-              <div className="text-[13px] text-cream-mute">+1.200 CFOs e CEOs já recebem</div>
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-                <input
-                  type="email"
-                  required
-                  placeholder="seu@email.com.br"
-                  className="flex-1 border border-border-sub bg-cream/[0.04] px-5 py-3.5 text-sm text-cream outline-none transition-colors placeholder:text-cream-mute focus:border-gold"
-                />
-                <button type="submit" className="btn-gold">
-                  Assinar
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              <div className="mt-3 text-[11px] text-cream-mute opacity-70">
-                Cancele quando quiser. Sem compromisso.
-              </div>
-            </form>
           </div>
         </section>
       </main>
