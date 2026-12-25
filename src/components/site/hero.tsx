@@ -51,12 +51,13 @@ export function Hero() {
             </Link>
           </div>
 
-          <p className="mt-4 text-xs text-cream-mute">Resposta em até 1 dia útil. Sem compromisso.</p>
+          <p className="mt-4 text-xs text-cream-mute">
+            Resposta em até 1 dia útil. Sem compromisso.
+          </p>
 
           <ul className="mt-12 grid gap-4">
             <TrustItem icon={Monitor} text="Atendimento 100% digital, com um responsável fixo" />
             <TrustItem icon={Shield} text="Sigilo contábil e LGPD" />
-            <TrustItem icon={Award} text="14 anos de controladoria em indústria e varejo" />
           </ul>
         </div>
 
