@@ -451,39 +451,6 @@ export function WhoWeWorkWithEn() {
 
 /* --------------------------------------------------------------- Founder */
 
-const career = [
-  {
-    period: "2025 · today",
-    where: "Multi-sector group with more than 50 companies",
-    role: "Strategic Controllership Specialist",
-    done: "Leads the group's consolidated budget, P&L and product pricing.",
-  },
-  {
-    period: "2023 · 2025",
-    where: "Coca-Cola FEMSA",
-    role: "Senior Controllership Analyst",
-    done: "Budget and results control for a distribution center.",
-  },
-  {
-    period: "2020 · 2023",
-    where: "Reserva Paulista",
-    role: "Controllership Analyst",
-    done: "Month-end close, results analysis and management KPIs.",
-  },
-  {
-    period: "2017 · 2020",
-    where: "Carmim",
-    role: "Senior Finance & Administration Analyst",
-    done: "Finance and administration for a fashion and retail brand.",
-  },
-  {
-    period: "2012 · 2017",
-    where: "Positivo Tecnologia",
-    role: "Finance",
-    done: "First years at a publicly listed technology manufacturer.",
-  },
-];
-
 const education = [
   "Bachelor's degree in Accounting",
   "Technologist degree in Financial Management",
@@ -511,8 +478,10 @@ export function FounderEn() {
               </p>
             </div>
           </div>
+        </Reveal>
 
-          <div className="mt-8 space-y-4 text-[15px] font-light leading-relaxed text-cream-dim">
+        <Reveal>
+          <div className="space-y-4 text-[15px] font-light leading-relaxed text-cream-dim">
             <p>
               I have spent the last 14 years inside the controllership teams of companies that could
               not afford to get the numbers wrong: manufacturing, distribution and retail, with
@@ -533,36 +502,6 @@ export function FounderEn() {
             ))}
           </ul>
         </Reveal>
-
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">Career</p>
-          <RevealGroup className="mt-6">
-            <div className="relative border-l border-border">
-              {career.map((t, i) => (
-                <RevealItem key={t.period} className="relative pb-10 pl-8 last:pb-0">
-                  <span
-                    aria-hidden
-                    className={`absolute -left-[5px] top-1.5 h-[9px] w-[9px] border ${
-                      i === 0 ? "border-gold bg-gold" : "border-border bg-navy"
-                    }`}
-                  />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-cream-mute">
-                      {t.period}
-                    </p>
-                    <p className="mt-2 font-display text-[22px] font-medium leading-snug text-cream">
-                      {t.where}
-                    </p>
-                    <p className="text-[13px] text-gold">{t.role}</p>
-                    <p className="mt-2 text-[13px] font-light leading-relaxed text-cream-dim">
-                      {t.done}
-                    </p>
-                  </div>
-                </RevealItem>
-              ))}
-            </div>
-          </RevealGroup>
-        </div>
       </div>
     </section>
   );
