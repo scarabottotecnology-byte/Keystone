@@ -51,8 +51,8 @@ export default function Post() {
       <h2>O que mudou para 2027</h2>
       <p>
         A Lei Complementar 238/2026 elevou o teto para R$ 110 mil em 2027. Parte de quem foi
-        desenquadrado em 2026 pode voltar, com pedido em janeiro. O prazo não se repete depois do
-        dia 29.
+        desenquadrado em 2026 pode voltar, com pedido em janeiro. A janela informada pela Receita
+        termina no dia 29.
       </p>
       <h2>O que fazer esta semana</h2>
       <ul>
