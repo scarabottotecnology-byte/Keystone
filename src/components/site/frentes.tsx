@@ -75,6 +75,17 @@ export function Frentes() {
           </p>
         </Reveal>
 
+        <nav aria-label="Atalhos de serviços" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[13px]">
+          <Link to="/servicos" className="text-gold underline">Todos os serviços</Link>
+          <Link to="/servicos/$slug" params={{ slug: "keystone-vigia" }} className="text-gold underline">
+            Keystone Vigia: controle de vencimentos
+          </Link>
+          <Link to="/servicos/$slug" params={{ slug: "bpo-financeiro" }} className="text-gold underline">
+            Terceirizar o financeiro (BPO)
+          </Link>
+          <Link to="/trocar-de-contabilidade" className="text-gold underline">Trocar de contabilidade</Link>
+        </nav>
+
         <RevealGroup className="mt-16 grid gap-px bg-border lg:grid-cols-3">
           {frentes.map((f, i) => (
             <RevealItem key={f.nome} className="flex flex-col bg-navy-card">

@@ -4,8 +4,15 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { getService } from "@/content/services";
 import { LeadForm } from "@/components/site/lead-form";
 import { ServiceHero, ServiceSections, ServiceCTA } from "@/components/site/service-page";
-import { SITE_URL, absoluteUrl, seo } from "@/lib/site";
+import { AREAS_ATENDIDAS, SITE_URL, absoluteUrl, seo } from "@/lib/site";
 import type { ServiceContent } from "@/content/services";
+
+const PAGINAS_DE_PRAZO = [
+  "contabilidade-mensal",
+  "fiscal-e-tributario",
+  "departamento-pessoal",
+  "regularizacao-fiscal",
+];
 
 // Dados estruturados do serviço (schema.org): o Google e as buscas com IA leem
 // o que é o serviço, quem presta e as perguntas frequentes, com a navegação
@@ -24,7 +31,7 @@ function serviceSchema(s: ServiceContent) {
         description: s.seoDescription,
         url,
         provider: { "@id": `${SITE_URL}/#organizacao` },
-        areaServed: { "@type": "Country", name: "Brasil" },
+        areaServed: AREAS_ATENDIDAS,
         inLanguage: "pt-BR",
       },
       {
@@ -105,6 +112,16 @@ function ServiceDetail() {
         />
 
         <ServiceSections sections={service.sections} />
+
+        {PAGINAS_DE_PRAZO.includes(service.slug) ? (
+          <p className="border-t border-border-sub px-8 py-10 text-center text-[15px] text-cream-dim">
+            Para não perder prazo de imposto, certidão ou licença, conheça o{" "}
+            <Link to="/servicos/$slug" params={{ slug: "keystone-vigia" }} className="text-gold underline">
+              Keystone Vigia
+            </Link>
+            .
+          </p>
+        ) : null}
 
         {service.leadForm ? (
           <section id="diagnostico-vigia" className="border-t border-border-sub bg-navy-mid py-24">

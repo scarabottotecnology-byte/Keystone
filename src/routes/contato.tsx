@@ -16,9 +16,9 @@ const EMAIL_CONTATO = "contato@keystone-contabilidade.com";
 export const Route = createFileRoute("/contato")({
   head: () =>
     seo("/contato", {
-      title: "Contato e Proposta de Contabilidade | Keystone",
+      title: "Orçamento de Contabilidade e BPO Financeiro | Keystone",
       description:
-        "Peça uma proposta de contabilidade, BPO financeiro ou controladoria para a sua empresa pelo formulário ou por e-mail. Resposta em até 1 dia útil.",
+        "Peça proposta de contabilidade, BPO financeiro ou Keystone Vigia. Santo André, ABC, Grande SP e online.",
     }),
   component: ContatoPage,
 });

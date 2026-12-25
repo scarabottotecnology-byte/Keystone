@@ -19,9 +19,9 @@ import { seo } from "@/lib/site";
 export const Route = createFileRoute("/servicos/")({
   head: () =>
     seo("/servicos", {
-      title: "Serviços de Contabilidade e BPO Financeiro | Keystone",
+      title: "Terceirizar Contabilidade e Financeiro | Keystone",
       description:
-        "Contabilidade mensal, abertura e encerramento de empresas, BPO financeiro, fiscal, departamento pessoal, regularização e imposto de renda dos sócios.",
+        "Contabilidade, BPO financeiro, fiscal, folha e Keystone Vigia. Santo André, ABC, Grande SP e online. Peça proposta.",
       ogTitle: "Serviços | Keystone Contabilidade",
       ogDescription:
         "Dez serviços de contabilidade e conformidade para empresas do Simples Nacional e Lucro Presumido.",
