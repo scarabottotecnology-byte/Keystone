@@ -4,11 +4,11 @@
  * FP&A remotos, sem tratar de impostos brasileiros.
  *
  * Tudo o que é afirmado sobre experiência vem da trajetória real do
- * fundador (ver fundador.tsx e credenciais.tsx). Não acrescente números,
+ * fundador (ver fundador.tsx). Não acrescente números,
  * clientes ou certificações que não existam na versão em português.
  */
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Award, Calendar, CalendarDays, Globe2, Lock } from "lucide-react";
+import { ArrowRight, Calendar, CalendarDays, Globe2, Lock } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Accordion,
@@ -83,7 +83,6 @@ export function HeroEn() {
               icon={Lock}
               text="Confidentiality first: restricted access, NDA on request"
             />
-            <TrustItem icon={Award} text="14 years of controllership in manufacturing and retail" />
           </ul>
         </div>
 
@@ -135,39 +134,6 @@ function TrustItem({
       <Icon className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} />
       {text}
     </li>
-  );
-}
-
-/* ----------------------------------------------------------- Credentials */
-
-const credentials = [
-  { value: "14 years", text: "in controllership, FP&A and corporate finance" },
-  { value: "50+ companies", text: "in the consolidated budget the founder leads today" },
-  { value: "Manufacturing & retail", text: "technology, beverages, fashion and pharma" },
-  { value: "SAP, TOTVS & Power BI", text: "at home in the systems of companies that scaled" },
-];
-
-export function CredentialsEn() {
-  return (
-    <section aria-label="Experience" className="border-y border-border-sub bg-navy-mid">
-      <RevealGroup className="mx-auto grid max-w-[1400px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        {credentials.map((c, i) => (
-          <RevealItem
-            key={c.value}
-            className={`px-8 py-8 ${i > 0 ? "border-t border-border-sub sm:border-t-0" : ""} ${
-              i % 2 === 1 ? "sm:border-l sm:border-border-sub" : ""
-            } ${i > 1 ? "sm:border-t sm:border-border-sub lg:border-t-0" : ""} ${
-              i === 2 ? "lg:border-l lg:border-border-sub" : ""
-            }`}
-          >
-            <p className="font-display text-[28px] font-normal leading-none text-gold-light">
-              {c.value}
-            </p>
-            <p className="mt-3 text-[13px] font-light leading-snug text-cream-dim">{c.text}</p>
-          </RevealItem>
-        ))}
-      </RevealGroup>
-    </section>
   );
 }
 
@@ -451,13 +417,6 @@ export function WhoWeWorkWithEn() {
 
 /* --------------------------------------------------------------- Founder */
 
-const education = [
-  "Bachelor's degree in Accounting",
-  "Technologist degree in Financial Management",
-  "MBAs in finance and management",
-  "SAP, TOTVS and Power BI",
-];
-
 export function FounderEn() {
   return (
     <section id="about" className="border-t border-border-sub py-28">
@@ -483,24 +442,11 @@ export function FounderEn() {
         <Reveal>
           <div className="space-y-4 text-[15px] font-light leading-relaxed text-cream-dim">
             <p>
-              I have spent the last 14 years inside the controllership teams of companies that could
-              not afford to get the numbers wrong: manufacturing, distribution and retail, with
-              budgets that today consolidate more than 50 companies.
-            </p>
-            <p>
               Keystone exists to bring that same rigor to companies that don't have, and don't need,
               an in-house controllership department. You get the reporting discipline of a large
-              group, delivered remotely by the person who builds it.
+              group, delivered remotely.
             </p>
           </div>
-
-          <ul className="mt-10 grid grid-cols-1 gap-px border border-border-sub bg-border-sub sm:grid-cols-2">
-            {education.map((f) => (
-              <li key={f} className="bg-navy px-5 py-4 text-[13px] text-cream">
-                {f}
-              </li>
-            ))}
-          </ul>
         </Reveal>
       </div>
     </section>

@@ -3,7 +3,6 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import {
   ContactSectionEn,
-  CredentialsEn,
   FaqEn,
   FounderEn,
   HeroEn,
@@ -46,7 +45,6 @@ function HomeEn() {
       <SiteHeader locale="en" />
       <main>
         <HeroEn />
-        <CredentialsEn />
         <LedgerEn />
         <TiersEn />
         <WhoWeWorkWithEn />

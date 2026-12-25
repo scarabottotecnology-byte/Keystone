@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { Hero } from "@/components/site/hero";
-import { Credenciais } from "@/components/site/credenciais";
 import { Ganhos } from "@/components/site/ganhos";
 import { Frentes } from "@/components/site/frentes";
 import { Fundador } from "@/components/site/fundador";
@@ -14,7 +13,7 @@ import { seo } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-  ...seo("/", {
+    ...seo("/", {
       title: "Contabilidade para Pequenas e Médias Empresas | Keystone",
       description:
         "Contabilidade, fiscal, folha e BPO financeiro. Santo André, ABC, Grande SP e online. Peça sua proposta.",
@@ -46,7 +45,6 @@ function Landing() {
       <SiteHeader />
       <main>
         <Hero />
-        <Credenciais />
         <Ganhos />
         <Frentes />
         <ParaQuem />

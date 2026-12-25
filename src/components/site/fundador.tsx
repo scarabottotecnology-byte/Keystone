@@ -1,13 +1,6 @@
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { KeystoneMonogram } from "@/components/site/keystone-monogram";
 
-const formacao = [
-  "Bacharel em Ciências Contábeis",
-  "Tecnólogo em Gestão Financeira",
-  "MBAs em finanças e gestão",
-  "SAP, TOTVS e Power BI",
-];
-
 export function Fundador() {
   return (
     <section id="sobre" className="border-t border-border-sub py-28">
@@ -33,24 +26,11 @@ export function Fundador() {
         <Reveal>
           <div className="space-y-4 text-[15px] font-light leading-relaxed text-cream-dim">
             <p>
-              Passei os últimos 14 anos dentro da controladoria de empresas que não podiam errar o
-              número: indústria, distribuição e varejo, com orçamentos que hoje consolidam mais de
-              50 empresas.
-            </p>
-            <p>
               A Keystone existe para levar esse mesmo rigor a empresas que não têm, e nem precisam
               ter, um departamento de controladoria. Você recebe a rotina contábil de um escritório
-              e a leitura de resultado de quem fecha o mês de grandes grupos.
+              e uma leitura de resultado todo mês.
             </p>
           </div>
-
-          <ul className="mt-10 grid grid-cols-1 gap-px border border-border-sub bg-border-sub sm:grid-cols-2">
-            {formacao.map((f) => (
-              <li key={f} className="bg-navy px-5 py-4 text-[13px] text-cream">
-                {f}
-              </li>
-            ))}
-          </ul>
         </Reveal>
       </div>
     </section>
