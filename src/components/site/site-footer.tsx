@@ -6,6 +6,7 @@ const LINKS: Record<Locale, { label: string; to: string; anchor?: boolean }[]> =
   pt: [
     { label: "Home", to: "/" },
     { label: "Serviços", to: "/servicos" },
+    { label: "Blog", to: "/blog" },
     { label: "Indicadores", to: "/indicadores" },
     { label: "Calculadoras", to: "/calculadoras" },
     { label: "Para quem", to: "/#para-quem", anchor: true },

@@ -9,6 +9,7 @@ type NavItem = { label: string; to: string; highlight?: boolean };
 const NAV: Record<Locale, NavItem[]> = {
   pt: [
     { label: "Serviços", to: "/servicos" },
+    { label: "Blog", to: "/blog" },
     { label: "Ferramentas", to: "/ferramentas" },
     { label: "Diagnóstico", to: "/diagnostico", highlight: true },
     { label: "Contato", to: "/contato" },
