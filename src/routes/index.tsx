@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { Banner } from "@/components/site/banner";
 import { Hero } from "@/components/site/hero";
+import { AgendaDoMes } from "@/components/site/agenda-do-mes";
 import { Ganhos } from "@/components/site/ganhos";
 import { Frentes } from "@/components/site/frentes";
 import { Fundador } from "@/components/site/fundador";
@@ -46,17 +47,9 @@ function Landing() {
       <SiteHeader />
       <main>
         <Hero />
-        <Banner
-          image="home"
-          title="Sua empresa em ordem,"
-          titleEm="do imposto ao caixa."
-          text="Contabilidade, folha, financeiro e controle de vencimentos com um responsável fixo, para Santo André, ABC, Grande São Paulo e online."
-          cta="Ver serviços"
-          to="/servicos"
-          priority
-        />
         <Ganhos />
         <Frentes />
+        <AgendaDoMes />
         <ParaQuem />
         <Fundador />
         <Metodologia />
