@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
+import { Banner } from "@/components/site/banner";
 import { Hero } from "@/components/site/hero";
+import { AgendaDoMes } from "@/components/site/agenda-do-mes";
 import { Ganhos } from "@/components/site/ganhos";
 import { Frentes } from "@/components/site/frentes";
 import { Fundador } from "@/components/site/fundador";
@@ -14,9 +16,9 @@ import { seo } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     ...seo("/", {
-      title: "Contabilidade para Pequenas e Médias Empresas | Keystone",
+      title: "Contabilidade Online para Pequenas e Médias Empresas | Keystone",
       description:
-        "Contabilidade, fiscal, folha e BPO financeiro. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+        "Contabilidade, fiscal, folha e BPO financeiro. Atendimento online em todo o Brasil. Peça sua proposta.",
       ogTitle: "Keystone | Contabilidade e Controladoria",
       ogDescription:
         "Contabilidade em dia e números para decidir. Peça sua proposta em até 1 dia útil.",
@@ -47,9 +49,18 @@ function Landing() {
         <Hero />
         <Ganhos />
         <Frentes />
+        <AgendaDoMes />
         <ParaQuem />
         <Fundador />
         <Metodologia />
+        <Banner
+          image="blog"
+          title="Dúvida sobre MEI, certidão"
+          titleEm="ou contador?"
+          text="Respostas diretas no blog da Keystone, com o caminho para resolver."
+          cta="Ler o blog"
+          to="/blog"
+        />
         <ContactForm />
         <Faq />
       </main>

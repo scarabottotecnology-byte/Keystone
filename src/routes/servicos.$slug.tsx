@@ -6,7 +6,19 @@ import { LeadForm } from "@/components/site/lead-form";
 import { ServiceHero, ServiceSections, ServiceCTA } from "@/components/site/service-page";
 import { AREAS_ATENDIDAS, SITE_URL, absoluteUrl, seo } from "@/lib/site";
 import type { ServiceContent } from "@/content/services";
+import { Foto } from "@/components/site/banner";
 import { posts } from "@/content/posts";
+
+const IMAGEM_DO_SERVICO: Record<string, string> = {
+  "keystone-vigia": "controladoria-pme-por-onde-comecar",
+  "contabilidade-mensal": "documentos-para-pedir-ao-contador-antigo",
+  "abertura-de-empresas": "mei-estourou-o-limite",
+  "alteracao-e-encerramento": "certificado-digital-vencendo",
+  "bpo-financeiro": "o-que-terceirizar-no-financeiro",
+  "fiscal-e-tributario": "precificacao-e-margem-de-contribuicao",
+  "regularizacao-fiscal": "certidao-positiva-o-que-fazer",
+  "gestao-e-indicadores": "como-saber-se-a-empresa-da-lucro",
+};
 
 const PAGINAS_DE_PRAZO = [
   "contabilidade-mensal",
@@ -116,6 +128,11 @@ function ServiceDetail() {
           title={service.titlePrefix}
           titleAccent={service.titleAccent}
           description={service.heroDescription}
+        />
+        <Foto
+          name={IMAGEM_DO_SERVICO[service.slug] ?? "servicos"}
+          priority
+          className="h-[220px] w-full border-t border-border-sub md:h-[460px]"
         />
 
         <ServiceSections sections={service.sections} />

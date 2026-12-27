@@ -14,7 +14,7 @@ const LINKS: Record<Locale, { label: string; to: string; anchor?: boolean }[]> =
     { label: "Diagnóstico", to: "/diagnostico" },
     { label: "Contato", to: "/contato" },
     { label: "Trocar de Contabilidade", to: "/trocar-de-contabilidade" },
-    { label: "Contabilidade em Santo André", to: "/contabilidade-santo-andre" },
+    { label: "Contabilidade online", to: "/contabilidade-online" },
     { label: "Trabalhe Conosco", to: "/trabalhe-conosco" },
   ],
   en: [

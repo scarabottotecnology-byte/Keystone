@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { Foto } from "@/components/site/banner";
 import { posts } from "@/content/posts";
 import { ArrowRight } from "lucide-react";
 import { seo } from "@/lib/site";
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/blog/")({
     seo("/blog", {
       title: "Dúvidas sobre Impostos, Contador e Financeiro | Blog Keystone",
       description:
-        "Respostas práticas sobre MEI, certidão, certificado digital, troca de contador e financeiro, para empresas do ABC e de todo o Brasil.",
+        "Respostas práticas sobre MEI, certidão, certificado digital, troca de contador e financeiro, para empresas de todo o Brasil.",
       ogTitle: "Blog Keystone",
       ogDescription: "Respostas práticas para quem tem empresa.",
     }),
@@ -38,8 +39,17 @@ function BlogIndex() {
     <div className="min-h-screen bg-navy text-cream">
       <SiteHeader />
       <main>
-        <section className="px-8 pb-12 pt-36 lg:pt-48">
-          <div className="mx-auto max-w-[1400px]">
+        <section className="relative overflow-hidden px-8 pb-12 pt-36 lg:pb-24 lg:pt-48">
+          <Foto
+            name={"blog"}
+            priority
+            className="absolute inset-0 h-full w-full opacity-30 md:opacity-100"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-r from-navy from-30% via-navy/60 via-55% to-transparent to-75%"
+          />
+          <div className="relative mx-auto max-w-[1400px]">
             <span className="eyebrow">Blog Keystone</span>
             <h1
               className="mt-7 font-display text-cream"
@@ -94,11 +104,12 @@ function BlogIndex() {
               params={{ slug: featured.meta.slug }}
               className="group mb-px grid gap-px bg-border-sub md:grid-cols-2"
             >
-              <div
-                className="relative flex min-h-[360px] items-center justify-center bg-navy-light"
-                aria-hidden
-              >
-                <span className="font-display text-7xl font-light text-gold/40">K</span>
+              <div className="relative min-h-[260px] bg-navy-light md:min-h-[360px]">
+                <Foto
+                  name={featured.meta.slug}
+                  priority
+                  className="absolute inset-0 h-full w-full"
+                />
                 <div className="absolute left-6 top-6 bg-gold px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-navy">
                   Destaque
                 </div>
@@ -131,12 +142,10 @@ function BlogIndex() {
                   params={{ slug: meta.slug }}
                   className="group flex flex-col bg-navy-card transition-colors hover:bg-navy-light"
                 >
-                  <div
-                    className="relative flex aspect-[16/9] items-center justify-center border-b border-border-sub bg-navy-light"
-                    aria-hidden
-                  >
-                    <span className="font-display text-5xl font-light text-gold/30">K</span>
-                  </div>
+                  <Foto
+                    name={meta.slug}
+                    className="aspect-[16/9] w-full border-b border-border-sub"
+                  />
                   <div className="px-7 pb-5 pt-6 text-[10px] uppercase tracking-[0.18em] text-gold">
                     {meta.category} · {meta.readingTime}
                   </div>
@@ -167,7 +176,7 @@ function BlogIndex() {
             </h2>
             <p className="mt-5 max-w-2xl text-[15px] font-light text-cream-dim">
               Contabilidade, BPO financeiro, regularização e controle de vencimentos para empresas
-              de Santo André, ABC, Grande São Paulo e online.
+              de todo o Brasil, com atendimento online.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/contato" className="btn-gold">

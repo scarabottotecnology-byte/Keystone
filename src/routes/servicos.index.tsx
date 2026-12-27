@@ -12,6 +12,7 @@ import {
   BellRing,
   ArrowRight,
 } from "lucide-react";
+import { Foto } from "@/components/site/banner";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { seo } from "@/lib/site";
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/servicos/")({
     seo("/servicos", {
       title: "Terceirizar Contabilidade e Financeiro | Keystone",
       description:
-        "Contabilidade, BPO financeiro, fiscal, folha e Keystone Vigia. Santo André, ABC, Grande SP e online. Peça proposta.",
+        "Contabilidade, BPO financeiro, fiscal, folha e Keystone Vigia. Atendimento online em todo o Brasil. Peça proposta.",
       ogTitle: "Serviços | Keystone Contabilidade",
       ogDescription:
         "Dez serviços de contabilidade e conformidade para empresas do Simples Nacional e Lucro Presumido.",
@@ -118,6 +119,12 @@ function ServicosIndex() {
             </p>
           </div>
         </section>
+
+        <Foto
+          name={"servicos"}
+          priority
+          className="h-[220px] w-full border-t border-border-sub md:h-[460px]"
+        />
 
         <section className="border-t border-border-sub pb-24">
           <div className="mx-auto max-w-[1400px] px-8 pt-16">

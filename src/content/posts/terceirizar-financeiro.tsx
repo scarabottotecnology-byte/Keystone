@@ -5,7 +5,7 @@ export const meta: PostMeta = {
   title: "Contas a pagar e receber atrasadas: o que dá para terceirizar no financeiro",
   seoTitle: "Contas a Pagar e Receber: o que Terceirizar | Keystone",
   description:
-    "Boleto vencido, cliente sem cobrança e saldo que não bate? Veja o que um BPO financeiro assume. Santo André, ABC e online.",
+    "Boleto vencido, cliente sem cobrança e saldo que não bate? Veja o que um BPO financeiro assume. Atendimento online no Brasil.",
   date: "2026-12-25",
   readingTime: "2 min de leitura",
   category: "Financeiro",

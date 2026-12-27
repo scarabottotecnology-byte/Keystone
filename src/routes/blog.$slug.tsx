@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { fotoUrl } from "@/components/site/fotos";
+import { Foto } from "@/components/site/banner";
 import { getPost, posts } from "@/content/posts";
 import { absoluteUrl, canonical, SITE_URL, WHATSAPP_NUMBER } from "@/lib/site";
 
@@ -26,6 +28,16 @@ export const Route = createFileRoute("/blog/$slug")({
             { property: "og:title", content: loaderData.meta.title },
             { property: "og:description", content: loaderData.meta.description },
             { property: "og:type", content: "article" },
+            {
+              property: "og:image",
+              content: fotoUrl(loaderData.meta.slug, 1200, 630),
+            },
+            {
+              name: "twitter:image",
+              content: fotoUrl(loaderData.meta.slug, 1200, 630),
+            },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
             { property: "og:url", content: absoluteUrl(`/blog/${loaderData.meta.slug}`) },
             { property: "article:published_time", content: loaderData.meta.date },
           ],
@@ -194,7 +206,12 @@ function PostPage() {
             </div>
           </header>
 
-          <div className="mx-auto max-w-3xl px-8 py-20">
+          <div className="mx-auto max-w-3xl px-8 py-12 md:py-20">
+            <Foto
+              name={meta.slug}
+              priority
+              className="mb-12 aspect-[16/9] w-full border border-border-sub"
+            />
             <div className="post-body text-[16px] leading-[1.85] text-cream-dim">
               <Body />
               {meta.faq && (

@@ -19,7 +19,7 @@ const PAGINAS = [
   "/blog",
   "/contato",
   "/trocar-de-contabilidade",
-  "/contabilidade-santo-andre",
+  "/contabilidade-online",
   // Versão em inglês
   "/en",
   "/en/services",

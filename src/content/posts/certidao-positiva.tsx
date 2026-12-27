@@ -5,7 +5,7 @@ export const meta: PostMeta = {
   title: "Sua certidão saiu positiva? Veja como regularizar",
   seoTitle: "Certidão Positiva: o que Fazer para Regularizar | Keystone",
   description:
-    "CND negada trava crédito, contrato e licitação. Veja como achar a pendência e regularizar. Santo André, ABC e online.",
+    "CND negada trava crédito, contrato e licitação. Veja como achar a pendência e regularizar. Atendimento online no Brasil.",
   date: "2026-12-25",
   readingTime: "2 min de leitura",
   category: "Regularização",
