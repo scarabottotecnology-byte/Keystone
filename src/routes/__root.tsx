@@ -93,15 +93,11 @@ const ORGANIZACAO = {
   logo: `${SITE_URL}/apple-touch-icon.png`,
   image: OG_IMAGE,
   description:
-    "Contabilidade, fiscal, folha, BPO financeiro e controladoria para empresas do Simples Nacional e do Lucro Presumido.",
+    "Contabilidade online: fiscal, folha, BPO financeiro e controladoria para empresas do Simples Nacional e do Lucro Presumido em todo o Brasil.",
   founder: { "@type": "Person", name: "Jefferson Scarabotto" },
-  // Cidades primeiro: o Google usa areaServed para associar a empresa às
-  // buscas locais ("contabilidade em Santo André"), que são as alcançáveis.
   areaServed: AREAS_ATENDIDAS,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Santo André",
-    addressRegion: "SP",
     addressCountry: "BR",
   },
   contactPoint: {

@@ -16,9 +16,9 @@ import { seo } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     ...seo("/", {
-      title: "Contabilidade para Pequenas e Médias Empresas | Keystone",
+      title: "Contabilidade Online para Pequenas e Médias Empresas | Keystone",
       description:
-        "Contabilidade, fiscal, folha e BPO financeiro. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+        "Contabilidade, fiscal, folha e BPO financeiro. Atendimento online em todo o Brasil. Peça sua proposta.",
       ogTitle: "Keystone | Contabilidade e Controladoria",
       ogDescription:
         "Contabilidade em dia e números para decidir. Peça sua proposta em até 1 dia útil.",

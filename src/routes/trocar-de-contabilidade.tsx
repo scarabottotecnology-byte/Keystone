@@ -75,7 +75,7 @@ export const Route = createFileRoute("/trocar-de-contabilidade")({
     ...seo("/trocar-de-contabilidade", {
       title: "Trocar de Contador sem Parar a Empresa | Keystone",
       description:
-        "Troque de contador com transição acompanhada. Santo André, ABC, Grande SP e online. Peça um diagnóstico.",
+        "Troque de contador com transição acompanhada. Atendimento online em todo o Brasil. Peça um diagnóstico.",
       ogTitle: "Trocar de Contabilidade — Keystone",
     }),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(schema()) }],

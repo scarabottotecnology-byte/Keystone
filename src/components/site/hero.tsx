@@ -25,7 +25,7 @@ export function Hero() {
         <div className="min-w-0">
           <h1 className="font-display text-cream">
             <span className="hero-entra block font-sans text-[11px] font-semibold uppercase leading-relaxed tracking-[0.22em] text-gold">
-              Contabilidade em Santo André, ABC e online
+              Contabilidade digital para todo o Brasil
             </span>
             <span
               className="hero-entra mt-5 block font-semibold leading-[0.92] tracking-[-0.02em]"

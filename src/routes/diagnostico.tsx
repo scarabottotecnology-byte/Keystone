@@ -10,7 +10,7 @@ export const Route = createFileRoute("/diagnostico")({
     seo("/diagnostico", {
       title: "Diagnóstico Financeiro Grátis da Empresa | Keystone",
       description:
-        "Faça o diagnóstico da maturidade financeira da sua empresa. Santo André, ABC, Grande SP e online.",
+        "Faça o diagnóstico da maturidade financeira da sua empresa. Atendimento online em todo o Brasil.",
       ogDescription: "Avalie em 3 minutos o grau de maturidade financeira da sua empresa.",
     }),
   component: DiagnosticoPage,

@@ -196,7 +196,7 @@ def svg(scene_fn, ox=1090, oy=330, scale=1.0, name=""):
 
 
 BANNERS = {
-    "home": (city, 1090, 400), "servicos": (layers, 1100, 500), "santo-andre": (city, 1090, 400),
+    "home": (city, 1090, 400), "servicos": (layers, 1100, 500), "online": (city, 1090, 400),
     "blog": (documents, 1100, 340),
     "mei-estourou-o-limite": (stairs, 1090, 380),
     "documentos-para-pedir-ao-contador-antigo": (documents, 1100, 340),

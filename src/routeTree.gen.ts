@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CalculadorasRouteImport } from './routes/calculadoras'
-import { Route as ContabilidadeSantoAndreRouteImport } from './routes/contabilidade-santo-andre'
+import { Route as ContabilidadeOnlineRouteImport } from './routes/contabilidade-online'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as FerramentasRouteImport } from './routes/ferramentas'
@@ -52,9 +52,9 @@ const CalculadorasRoute = CalculadorasRouteImport.update({
   path: '/calculadoras',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContabilidadeSantoAndreRoute = ContabilidadeSantoAndreRouteImport.update({
-  id: '/contabilidade-santo-andre',
-  path: '/contabilidade-santo-andre',
+const ContabilidadeOnlineRoute = ContabilidadeOnlineRouteImport.update({
+  id: '/contabilidade-online',
+  path: '/contabilidade-online',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -177,7 +177,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/calculadoras': typeof CalculadorasRoute
-  '/contabilidade-santo-andre': typeof ContabilidadeSantoAndreRoute
+  '/contabilidade-online': typeof ContabilidadeOnlineRoute
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/ferramentas': typeof FerramentasRouteWithChildren
@@ -205,7 +205,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calculadoras': typeof CalculadorasRoute
-  '/contabilidade-santo-andre': typeof ContabilidadeSantoAndreRoute
+  '/contabilidade-online': typeof ContabilidadeOnlineRoute
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/indicadores': typeof IndicadoresRoute
@@ -234,7 +234,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/calculadoras': typeof CalculadorasRoute
-  '/contabilidade-santo-andre': typeof ContabilidadeSantoAndreRoute
+  '/contabilidade-online': typeof ContabilidadeOnlineRoute
   '/contato': typeof ContatoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/ferramentas': typeof FerramentasRouteWithChildren
@@ -265,7 +265,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/calculadoras'
-    | '/contabilidade-santo-andre'
+    | '/contabilidade-online'
     | '/contato'
     | '/diagnostico'
     | '/ferramentas'
@@ -293,7 +293,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/calculadoras'
-    | '/contabilidade-santo-andre'
+    | '/contabilidade-online'
     | '/contato'
     | '/diagnostico'
     | '/indicadores'
@@ -321,7 +321,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/calculadoras'
-    | '/contabilidade-santo-andre'
+    | '/contabilidade-online'
     | '/contato'
     | '/diagnostico'
     | '/ferramentas'
@@ -351,7 +351,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRouteWithChildren
   CalculadorasRoute: typeof CalculadorasRoute
-  ContabilidadeSantoAndreRoute: typeof ContabilidadeSantoAndreRoute
+  ContabilidadeOnlineRoute: typeof ContabilidadeOnlineRoute
   ContatoRoute: typeof ContatoRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
   FerramentasRoute: typeof FerramentasRouteWithChildren
@@ -395,11 +395,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalculadorasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contabilidade-santo-andre': {
-      id: '/contabilidade-santo-andre'
-      path: '/contabilidade-santo-andre'
-      fullPath: '/contabilidade-santo-andre'
-      preLoaderRoute: typeof ContabilidadeSantoAndreRouteImport
+    '/contabilidade-online': {
+      id: '/contabilidade-online'
+      path: '/contabilidade-online'
+      fullPath: '/contabilidade-online'
+      preLoaderRoute: typeof ContabilidadeOnlineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -598,7 +598,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRouteWithChildren,
   CalculadorasRoute: CalculadorasRoute,
-  ContabilidadeSantoAndreRoute: ContabilidadeSantoAndreRoute,
+  ContabilidadeOnlineRoute: ContabilidadeOnlineRoute,
   ContatoRoute: ContatoRoute,
   DiagnosticoRoute: DiagnosticoRoute,
   FerramentasRoute: FerramentasRouteWithChildren,

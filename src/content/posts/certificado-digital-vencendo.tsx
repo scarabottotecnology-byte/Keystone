@@ -5,7 +5,7 @@ export const meta: PostMeta = {
   title: "Certificado digital vencendo: o que para na empresa e como evitar",
   seoTitle: "Certificado Digital Vencendo: o que Fazer | Keystone",
   description:
-    "Certificado vencido pode travar nota fiscal e e-CAC. Veja como renovar a tempo e controlar os prazos. Atendemos o ABC e online.",
+    "Certificado vencido pode travar nota fiscal e e-CAC. Veja como renovar a tempo e controlar os prazos. Atendimento online.",
   date: "2026-12-25",
   readingTime: "2 min de leitura",
   category: "Prazos",

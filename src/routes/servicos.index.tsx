@@ -22,7 +22,7 @@ export const Route = createFileRoute("/servicos/")({
     seo("/servicos", {
       title: "Terceirizar Contabilidade e Financeiro | Keystone",
       description:
-        "Contabilidade, BPO financeiro, fiscal, folha e Keystone Vigia. Santo André, ABC, Grande SP e online. Peça proposta.",
+        "Contabilidade, BPO financeiro, fiscal, folha e Keystone Vigia. Atendimento online em todo o Brasil. Peça proposta.",
       ogTitle: "Serviços | Keystone Contabilidade",
       ogDescription:
         "Dez serviços de contabilidade e conformidade para empresas do Simples Nacional e Lucro Presumido.",

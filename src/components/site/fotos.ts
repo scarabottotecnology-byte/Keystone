@@ -3,7 +3,7 @@
 const FOTOS: Record<string, number> = {
   home: 8730124, // aperto de mãos em reunião
   servicos: 3183153, // equipe analisando gráficos
-  "santo-andre": 17937671, // trabalhador na indústria
+  online: 7693733, // reunião com notebook
   blog: 6248987, // mãos apontando gráficos no notebook
   "mei-estourou-o-limite": 7857553, // pequena empresária
   "documentos-para-pedir-ao-contador-antigo": 7641842, // assinatura de documentos

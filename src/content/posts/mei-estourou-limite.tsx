@@ -5,7 +5,7 @@ export const meta: PostMeta = {
   title: "MEI estourou o limite de faturamento: o que fazer agora",
   seoTitle: "MEI Estourou o Limite em 2026: o que Fazer | Keystone",
   description:
-    "Passou de R$ 81 mil em 2026? Veja os prazos, o novo teto de 2027 e quando voltar ao MEI. Atendimento no ABC e online.",
+    "Passou de R$ 81 mil em 2026? Veja os prazos, o novo teto de 2027 e quando voltar ao MEI. Atendimento online.",
   date: "2026-12-25",
   readingTime: "2 min de leitura",
   category: "MEI e abertura",

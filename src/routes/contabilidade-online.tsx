@@ -13,43 +13,28 @@ import {
 } from "@/components/site/service-page";
 import { SITE_URL, WHATSAPP_NUMBER, absoluteUrl, seo } from "@/lib/site";
 
-// Página local: um escritório novo não disputa "contabilidade" no Brasil
-// inteiro, mas consegue a primeira página em buscas com cidade
-// ("contabilidade em Santo André", "escritório de contabilidade ABC").
-// Mantenha o texto específico da região; páginas de cidade copiadas umas das
-// outras são tratadas pelo Google como "doorway pages" e perdem posição.
-const PATH = "/contabilidade-santo-andre";
-
-const CIDADES_ABC = [
-  "Santo André",
-  "São Bernardo do Campo",
-  "São Caetano do Sul",
-  "Diadema",
-  "Mauá",
-  "Ribeirão Pires",
-  "Rio Grande da Serra",
-];
+const PATH = "/contabilidade-online";
 
 const faq = [
   {
-    q: "Quanto custa um escritório de contabilidade em Santo André?",
+    q: "Quanto custa uma contabilidade online?",
     a: "Depende do regime, do número de notas e de funcionários e dos serviços contratados. Mande os dados básicos e respondemos com proposta em até 1 dia útil.",
   },
   {
-    q: "A Keystone atende empresas de Santo André e do ABC?",
-    a: "Sim. A Keystone foi fundada em Santo André e atende empresas de todo o ABC Paulista: Santo André, São Bernardo do Campo, São Caetano do Sul, Diadema, Mauá, Ribeirão Pires e Rio Grande da Serra. O atendimento é digital, então empresas de outras cidades também podem ser atendidas.",
+    q: "A Keystone atende empresas de qualquer estado?",
+    a: "Sim. O atendimento é digital e atendemos empresas de todo o Brasil: documentos, relatórios e conversas são online, com um responsável fixo.",
   },
   {
     q: "Quais empresas a Keystone atende?",
     a: "Empresas do Simples Nacional e do Lucro Presumido, com foco em prestadores de serviço: agências de marketing, agências de emprego, escritórios de engenharia e de advocacia, entre outros.",
   },
   {
-    q: "Como funciona a nota fiscal de serviço e o ISS em Santo André?",
-    a: "O ISS é um imposto municipal: a nota fiscal de serviço é emitida no sistema da prefeitura onde a empresa está estabelecida, e as regras de alíquota e retenção variam por cidade. Cuidamos da apuração e das retenções conforme a cidade de cada cliente do ABC.",
+    q: "Como ficam a nota fiscal de serviço e o ISS em cada cidade?",
+    a: "O ISS é um imposto municipal: as regras de nota, alíquota e retenção variam por cidade. Cuidamos da apuração e das retenções conforme o município onde a sua empresa está estabelecida.",
   },
   {
-    q: "Consigo abrir uma empresa em Santo André com a Keystone?",
-    a: "Sim. Fazemos a abertura completa: escolha do regime tributário, contrato social, CNPJ, inscrição municipal e alvará junto à prefeitura, e o enquadramento correto do CNAE desde o início.",
+    q: "Consigo abrir uma empresa online com a Keystone?",
+    a: "Sim. Cuidamos da abertura: escolha do regime tributário, contrato social, CNPJ, inscrição municipal, licenças exigidas na sua cidade e o enquadramento do CNAE.",
   },
   {
     q: "Já tenho contador. Dá para trocar sem complicação?",
@@ -65,20 +50,20 @@ function schema() {
       {
         "@type": "Service",
         "@id": `${url}#servico`,
-        name: "Contabilidade em Santo André e ABC Paulista",
-        serviceType: "Escritório de contabilidade",
+        name: "Contabilidade digital para todo o Brasil",
+        serviceType: "Contabilidade online",
         description:
-          "Contabilidade, abertura de empresas, fiscal, departamento pessoal e BPO financeiro para empresas de Santo André e do ABC Paulista.",
+          "Contabilidade, abertura de empresas, fiscal, departamento pessoal e BPO financeiro online para empresas de todo o Brasil.",
         url,
         provider: { "@id": `${SITE_URL}/#organizacao` },
-        areaServed: CIDADES_ABC.map((name) => ({ "@type": "City", name })),
+        areaServed: { "@type": "Country", name: "Brasil" },
         inLanguage: "pt-BR",
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Contabilidade em Santo André", item: url },
+          { "@type": "ListItem", position: 2, name: "Contabilidade online", item: url },
         ],
       },
       {
@@ -93,34 +78,34 @@ function schema() {
   };
 }
 
-export const Route = createFileRoute("/contabilidade-santo-andre")({
+export const Route = createFileRoute("/contabilidade-online")({
   head: () => ({
     ...seo(PATH, {
-      title: "Contabilidade em Santo André | BPO Financeiro e Controladoria | Keystone",
+      title: "Contabilidade Online e Digital para Empresas | Keystone",
       description:
-        "Contabilidade, abertura de CNPJ, folha e BPO financeiro. Santo André, ABC, Grande SP e online. Peça proposta.",
-      ogTitle: "Contabilidade em Santo André e ABC Paulista — Keystone",
+        "Contabilidade online: abertura de CNPJ, impostos, folha e BPO financeiro para empresas de todo o Brasil. Peça proposta.",
+      ogTitle: "Contabilidade digital para todo o Brasil — Keystone",
     }),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(schema()) }],
   }),
-  component: ContabilidadeSantoAndrePage,
+  component: ContabilidadeOnlinePage,
 });
 
-function ContabilidadeSantoAndrePage() {
+function ContabilidadeOnlinePage() {
   return (
     <div className="min-h-screen bg-navy text-cream">
       <SiteHeader />
       <main>
         <ServiceHero
-          kicker="Contabilidade em Santo André e ABC"
-          title="Escritório de contabilidade em Santo André"
-          titleAccent="para empresas do ABC que querem número, não só guia."
-          description="A Keystone nasceu em Santo André. Cuidamos da contabilidade, dos impostos, da folha e do financeiro de empresas do Simples Nacional e do Lucro Presumido em todo o ABC Paulista, com atendimento digital e explicação clara de cada número."
+          kicker="Contabilidade digital para todo o Brasil"
+          title="Contabilidade online"
+          titleAccent="para quem quer número, não só guia."
+          description="Cuidamos da contabilidade, dos impostos, da folha e do financeiro de empresas do Simples Nacional e do Lucro Presumido em todo o Brasil, com atendimento digital e explicação clara de cada número."
         />
         <Banner
-          image="santo-andre"
-          title="Do ABC,"
-          titleEm="para o ABC."
+          image="online"
+          title="De onde você estiver,"
+          titleEm="seus números em dia."
           text="Conte sua situação e receba proposta em até 1 dia útil."
           cta="Pedir proposta"
           to="/contato"
@@ -129,16 +114,16 @@ function ContabilidadeSantoAndrePage() {
 
         <ServiceSection
           eyebrow="Para quem"
-          title="Empresas do ABC que"
+          title="Empresas que"
           titleEm="cresceram"
-          intro="Prestadores de serviço do ABC que passaram do ponto em que a contabilidade só emite guia e precisam entender margem, caixa e imposto."
+          intro="Prestadores de serviço que passaram do ponto em que a contabilidade só emite guia e precisam entender margem, caixa e imposto."
         >
           <ServiceProblemList
             items={[
-              "Agências de marketing e de emprego de Santo André e São Bernardo.",
-              "Escritórios de engenharia e de advocacia do ABC.",
+              "Agências de marketing e de emprego que vivem de projeto e contrato recorrente.",
+              "Escritórios de engenharia e de advocacia.",
               "Empresas do Simples Nacional perto do limite, avaliando o Lucro Presumido.",
-              "Quem vai abrir empresa no ABC e quer começar no regime tributário certo.",
+              "Quem vai abrir empresa e quer começar no regime tributário certo.",
               "Quem já tem contador, mas não recebe explicação sobre o próprio caixa.",
             ]}
           />
@@ -147,7 +132,7 @@ function ContabilidadeSantoAndrePage() {
         <ServiceSection
           eyebrow="Serviços"
           title="O que fazemos para empresas de"
-          titleEm="Santo André"
+          titleEm="todo o Brasil"
           tone="navy-mid"
         >
           <ServiceFeatureGrid
@@ -212,10 +197,10 @@ function ContabilidadeSantoAndrePage() {
         </ServiceSection>
 
         <ServiceSection
-          eyebrow="Região atendida"
-          title="Atendemos todo o"
-          titleEm="ABC Paulista"
-          intro={`${CIDADES_ABC.join(", ")}. Em Santo André, de Utinga e Santa Terezinha ao Centro, Jardim, Campestre, Vila Assunção e Vila Bastos. Também atendemos a Grande São Paulo e outras cidades online.`}
+          eyebrow="Como funciona"
+          title="Tudo"
+          titleEm="online"
+          intro="Documentos, relatórios e reuniões acontecem a distância, com um responsável fixo pela sua empresa, em qualquer estado."
         >
           <ServiceStepGrid
             steps={[
@@ -237,8 +222,8 @@ function ContabilidadeSantoAndrePage() {
 
         <ServiceSection
           eyebrow="Perguntas frequentes"
-          title="Contabilidade em"
-          titleEm="Santo André"
+          title="Contabilidade"
+          titleEm="online"
           align="center"
           tone="navy-mid"
         >
@@ -249,7 +234,7 @@ function ContabilidadeSantoAndrePage() {
           <div className="mx-auto max-w-2xl px-8">
             <div className="text-center">
               <h2 className="section-title">
-                Fale com um contador do <em>ABC</em>
+                Fale com um contador <em>online</em>
               </h2>
               <p className="mt-5 text-[15px] leading-relaxed text-cream-dim">
                 Conte sobre sua empresa. Retornamos em até 24 horas úteis.
@@ -269,7 +254,7 @@ function ContabilidadeSantoAndrePage() {
             ) : null}
             <div className="mt-10">
               <LeadForm
-                origem="Contabilidade Santo André"
+                origem="Contabilidade online"
                 submitLabel="Quero falar com a Keystone"
                 successTitle="Recebido."
                 successDescription="Nossa equipe retornará em até 24 horas úteis."
@@ -282,8 +267,7 @@ function ContabilidadeSantoAndrePage() {
                     name: "mensagem",
                     label: "Mensagem",
                     type: "text",
-                    placeholder:
-                      "Ex.: Agência em Santo André, Simples Nacional, quero trocar de contador.",
+                    placeholder: "Ex.: Agência, Simples Nacional, quero trocar de contador.",
                   },
                 ]}
               />

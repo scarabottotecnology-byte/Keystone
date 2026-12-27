@@ -18,7 +18,7 @@ export const Route = createFileRoute("/contato")({
     seo("/contato", {
       title: "Orçamento de Contabilidade e BPO Financeiro | Keystone",
       description:
-        "Peça proposta de contabilidade, BPO financeiro ou Keystone Vigia. Santo André, ABC, Grande SP e online.",
+        "Peça proposta de contabilidade, BPO financeiro ou Keystone Vigia. Atendimento online em todo o Brasil.",
     }),
   component: ContatoPage,
 });

@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: "Vocês atendem minha cidade?",
-    a: "Atendemos Santo André, o ABC e a Grande São Paulo, e empresas de outras cidades pelo atendimento online.",
+    a: "Atendemos empresas de todo o Brasil, com atendimento 100% online e um responsável fixo.",
   },
   {
     q: "Como funciona o atendimento?",

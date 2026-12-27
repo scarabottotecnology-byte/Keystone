@@ -12,7 +12,7 @@ export const Route = createFileRoute("/blog/")({
     seo("/blog", {
       title: "Dúvidas sobre Impostos, Contador e Financeiro | Blog Keystone",
       description:
-        "Respostas práticas sobre MEI, certidão, certificado digital, troca de contador e financeiro, para empresas do ABC e de todo o Brasil.",
+        "Respostas práticas sobre MEI, certidão, certificado digital, troca de contador e financeiro, para empresas de todo o Brasil.",
       ogTitle: "Blog Keystone",
       ogDescription: "Respostas práticas para quem tem empresa.",
     }),
@@ -176,7 +176,7 @@ function BlogIndex() {
             </h2>
             <p className="mt-5 max-w-2xl text-[15px] font-light text-cream-dim">
               Contabilidade, BPO financeiro, regularização e controle de vencimentos para empresas
-              de Santo André, ABC, Grande São Paulo e online.
+              de todo o Brasil, com atendimento online.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/contato" className="btn-gold">

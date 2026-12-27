@@ -160,7 +160,7 @@ const proposta = {
 
 const faqCidade: Faq = {
   q: "Vocês atendem minha cidade?",
-  a: "Atendemos Santo André, o ABC e a Grande São Paulo, e empresas de outras cidades pelo atendimento online.",
+  a: "Atendemos empresas de todo o Brasil, com atendimento 100% online e um responsável fixo.",
 };
 
 const faqCusto: Faq = {
@@ -173,7 +173,7 @@ export const services: ServiceContent[] = [
     slug: "keystone-vigia",
     seoTitle: "Controle de Vencimentos e Obrigações da Empresa | Keystone Vigia",
     seoDescription:
-      "Não perca prazo de imposto, alvará ou certidão. Santo André, ABC, Grande SP e online. Peça o diagnóstico.",
+      "Não perca prazo de imposto, alvará ou certidão. Atendimento online em todo o Brasil. Peça o diagnóstico.",
     kicker: "Serviço de entrada",
     name: "Keystone Vigia",
     titlePrefix: "Keystone Vigia:",
@@ -273,7 +273,7 @@ export const services: ServiceContent[] = [
     slug: "contabilidade-mensal",
     seoTitle: "Contabilidade Mensal para Empresas | Keystone",
     seoDescription:
-      "Contabilidade mensal para Simples e Presumido. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+      "Contabilidade mensal para Simples e Presumido. Atendimento online em todo o Brasil. Peça sua proposta.",
     kicker: "Contabilidade",
     name: "Contabilidade Mensal",
     titlePrefix: "Contabilidade",
@@ -358,7 +358,7 @@ export const services: ServiceContent[] = [
     slug: "abertura-de-empresas",
     seoTitle: "Abrir CNPJ e Sair do MEI | Keystone",
     seoDescription:
-      "Abertura de empresa e saída do MEI. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+      "Abertura de empresa e saída do MEI. Atendimento online em todo o Brasil. Peça sua proposta.",
     kicker: "Abertura e legalização",
     name: "Abertura de Empresas",
     titlePrefix: "Abertura de",
@@ -437,7 +437,7 @@ export const services: ServiceContent[] = [
     slug: "alteracao-e-encerramento",
     seoTitle: "Alterar Contrato Social ou Fechar Empresa | Keystone",
     seoDescription:
-      "Alteração contratual e baixa de CNPJ. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+      "Alteração contratual e baixa de CNPJ. Atendimento online em todo o Brasil. Peça sua proposta.",
     kicker: "Legalização",
     name: "Alteração e Encerramento de Empresas",
     titlePrefix: "Alteração e",
@@ -513,7 +513,7 @@ export const services: ServiceContent[] = [
     slug: "bpo-financeiro",
     seoTitle: "Terceirizar o Financeiro: BPO Financeiro | Keystone",
     seoDescription:
-      "BPO financeiro: contas a pagar e receber. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+      "BPO financeiro: contas a pagar e receber. Atendimento online em todo o Brasil. Peça sua proposta.",
     kicker: "BPO financeiro",
     name: "BPO Financeiro",
     titlePrefix: "BPO financeiro:",
@@ -593,7 +593,7 @@ export const services: ServiceContent[] = [
     slug: "fiscal-e-tributario",
     seoTitle: "Imposto da Empresa e Planejamento Tributário | Keystone",
     seoDescription:
-      "Apuração de impostos e análise de regime. Santo André, ABC, Grande SP e online. Peça um diagnóstico.",
+      "Apuração de impostos e análise de regime. Atendimento online em todo o Brasil. Peça um diagnóstico.",
     kicker: "Fiscal e tributário",
     name: "Fiscal e Planejamento Tributário",
     titlePrefix: "Fiscal e",
@@ -672,7 +672,7 @@ export const services: ServiceContent[] = [
     slug: "departamento-pessoal",
     seoTitle: "Folha de Pagamento e eSocial | Keystone",
     seoDescription:
-      "Folha, férias, 13º, rescisão e eSocial. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+      "Folha, férias, 13º, rescisão e eSocial. Atendimento online em todo o Brasil. Peça sua proposta.",
     kicker: "Departamento pessoal",
     name: "Departamento Pessoal e Folha",
     titlePrefix: "Departamento pessoal,",
@@ -748,7 +748,7 @@ export const services: ServiceContent[] = [
     slug: "regularizacao-fiscal",
     seoTitle: "Certidão Negativa e Regularização de Dívidas | Keystone",
     seoDescription:
-      "Pendências fiscais, parcelamento e certidões. Santo André, ABC, Grande SP e online. Peça um diagnóstico.",
+      "Pendências fiscais, parcelamento e certidões. Atendimento online em todo o Brasil. Peça um diagnóstico.",
     kicker: "Regularização",
     name: "Regularização Fiscal e Parcelamentos",
     titlePrefix: "Regularização fiscal e",
@@ -825,7 +825,7 @@ export const services: ServiceContent[] = [
     slug: "imposto-de-renda",
     seoTitle: "Imposto de Renda para Sócios | Keystone",
     seoDescription:
-      "IRPF, carnê-leão e ganho de capital. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+      "IRPF, carnê-leão e ganho de capital. Atendimento online em todo o Brasil. Peça sua proposta.",
     kicker: "Pessoa física e sócios",
     name: "Imposto de Renda para Sócios e Profissionais",
     titlePrefix: "Imposto de renda para",
@@ -898,7 +898,7 @@ export const services: ServiceContent[] = [
     slug: "gestao-e-indicadores",
     seoTitle: "Saber se a Empresa Dá Lucro: Controladoria | Keystone",
     seoDescription:
-      "Controladoria, precificação e indicadores. Santo André, ABC, Grande SP e online. Peça sua proposta.",
+      "Controladoria, precificação e indicadores. Atendimento online em todo o Brasil. Peça sua proposta.",
     kicker: "Gestão financeira",
     name: "Gestão e Indicadores",
     titlePrefix: "Controladoria:",
