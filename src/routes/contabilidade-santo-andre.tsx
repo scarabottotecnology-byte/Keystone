@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Banner } from "@/components/site/banner";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { LeadForm } from "@/components/site/lead-form";
@@ -116,6 +117,15 @@ function ContabilidadeSantoAndrePage() {
           titleAccent="para empresas do ABC que querem número, não só guia."
           description="A Keystone nasceu em Santo André. Cuidamos da contabilidade, dos impostos, da folha e do financeiro de empresas do Simples Nacional e do Lucro Presumido em todo o ABC Paulista, com atendimento digital e explicação clara de cada número."
         />
+        <Banner
+          image="santo-andre"
+          title="Do ABC,"
+          titleEm="para o ABC."
+          text="Conte sua situação e receba proposta em até 1 dia útil."
+          cta="Pedir proposta"
+          to="/contato"
+          priority
+        />
 
         <ServiceSection
           eyebrow="Para quem"
@@ -174,14 +184,25 @@ function ContabilidadeSantoAndrePage() {
           />
           <p className="mt-10 text-center text-[15px] text-cream-dim">
             Conheça o{" "}
-            <Link to="/servicos/$slug" params={{ slug: "keystone-vigia" }} className="text-gold underline">
+            <Link
+              to="/servicos/$slug"
+              params={{ slug: "keystone-vigia" }}
+              className="text-gold underline"
+            >
               Keystone Vigia
             </Link>{" "}
             e o{" "}
-            <Link to="/servicos/$slug" params={{ slug: "bpo-financeiro" }} className="text-gold underline">
+            <Link
+              to="/servicos/$slug"
+              params={{ slug: "bpo-financeiro" }}
+              className="text-gold underline"
+            >
               BPO financeiro
             </Link>
-            . Veja todos os <Link to="/servicos" className="text-gold underline">serviços</Link>{" "}
+            . Veja todos os{" "}
+            <Link to="/servicos" className="text-gold underline">
+              serviços
+            </Link>{" "}
             ou como funciona a{" "}
             <Link to="/trocar-de-contabilidade" className="text-gold underline">
               troca de contabilidade
@@ -261,7 +282,8 @@ function ContabilidadeSantoAndrePage() {
                     name: "mensagem",
                     label: "Mensagem",
                     type: "text",
-                    placeholder: "Ex.: Agência em Santo André, Simples Nacional, quero trocar de contador.",
+                    placeholder:
+                      "Ex.: Agência em Santo André, Simples Nacional, quero trocar de contador.",
                   },
                 ]}
               />

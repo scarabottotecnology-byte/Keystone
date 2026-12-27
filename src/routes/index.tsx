@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
+import { Banner } from "@/components/site/banner";
 import { Hero } from "@/components/site/hero";
 import { Ganhos } from "@/components/site/ganhos";
 import { Frentes } from "@/components/site/frentes";
@@ -45,11 +46,28 @@ function Landing() {
       <SiteHeader />
       <main>
         <Hero />
+        <Banner
+          image="home"
+          title="Sua empresa em ordem,"
+          titleEm="do imposto ao caixa."
+          text="Contabilidade, folha, financeiro e controle de vencimentos com um responsável fixo, para Santo André, ABC, Grande São Paulo e online."
+          cta="Ver serviços"
+          to="/servicos"
+          priority
+        />
         <Ganhos />
         <Frentes />
         <ParaQuem />
         <Fundador />
         <Metodologia />
+        <Banner
+          image="blog"
+          title="Dúvida sobre MEI, certidão"
+          titleEm="ou contador?"
+          text="Respostas diretas no blog da Keystone, com o caminho para resolver."
+          cta="Ler o blog"
+          to="/blog"
+        />
         <ContactForm />
         <Faq />
       </main>

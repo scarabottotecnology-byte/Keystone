@@ -12,6 +12,7 @@ import {
   BellRing,
   ArrowRight,
 } from "lucide-react";
+import { bannerSrc } from "@/components/site/banner";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { seo } from "@/lib/site";
@@ -118,6 +119,14 @@ function ServicosIndex() {
             </p>
           </div>
         </section>
+
+        <img
+          src={bannerSrc("servicos")}
+          alt=""
+          width={1600}
+          height={720}
+          className="h-[220px] w-full border-t border-border-sub object-cover object-[68%_center] md:h-[460px]"
+        />
 
         <section className="border-t border-border-sub pb-24">
           <div className="mx-auto max-w-[1400px] px-8 pt-16">
