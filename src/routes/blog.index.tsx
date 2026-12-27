@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import { bannerSrc } from "@/components/site/banner";
+import { Foto } from "@/components/site/banner";
 import { posts } from "@/content/posts";
 import { ArrowRight } from "lucide-react";
 import { seo } from "@/lib/site";
@@ -40,12 +40,10 @@ function BlogIndex() {
       <SiteHeader />
       <main>
         <section className="relative overflow-hidden px-8 pb-12 pt-36 lg:pb-24 lg:pt-48">
-          <img
-            src={bannerSrc("blog")}
-            alt=""
-            width={1600}
-            height={720}
-            className="absolute inset-0 h-full w-full object-cover object-right opacity-30 md:opacity-100"
+          <Foto
+            name={"blog"}
+            priority
+            className="absolute inset-0 h-full w-full opacity-30 md:opacity-100"
           />
           <div
             aria-hidden
@@ -107,12 +105,10 @@ function BlogIndex() {
               className="group mb-px grid gap-px bg-border-sub md:grid-cols-2"
             >
               <div className="relative min-h-[260px] bg-navy-light md:min-h-[360px]">
-                <img
-                  src={bannerSrc(featured.meta.slug)}
-                  alt=""
-                  width={1600}
-                  height={720}
-                  className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
+                <Foto
+                  name={featured.meta.slug}
+                  priority
+                  className="absolute inset-0 h-full w-full"
                 />
                 <div className="absolute left-6 top-6 bg-gold px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-navy">
                   Destaque
@@ -146,13 +142,9 @@ function BlogIndex() {
                   params={{ slug: meta.slug }}
                   className="group flex flex-col bg-navy-card transition-colors hover:bg-navy-light"
                 >
-                  <img
-                    src={bannerSrc(meta.slug)}
-                    alt=""
-                    width={1600}
-                    height={720}
-                    loading="lazy"
-                    className="aspect-[16/9] w-full border-b border-border-sub object-cover object-[72%_center]"
+                  <Foto
+                    name={meta.slug}
+                    className="aspect-[16/9] w-full border-b border-border-sub"
                   />
                   <div className="px-7 pb-5 pt-6 text-[10px] uppercase tracking-[0.18em] text-gold">
                     {meta.category} · {meta.readingTime}

@@ -6,7 +6,7 @@ import { LeadForm } from "@/components/site/lead-form";
 import { ServiceHero, ServiceSections, ServiceCTA } from "@/components/site/service-page";
 import { AREAS_ATENDIDAS, SITE_URL, absoluteUrl, seo } from "@/lib/site";
 import type { ServiceContent } from "@/content/services";
-import { bannerSrc } from "@/components/site/banner";
+import { Foto } from "@/components/site/banner";
 import { posts } from "@/content/posts";
 
 const IMAGEM_DO_SERVICO: Record<string, string> = {
@@ -129,12 +129,10 @@ function ServiceDetail() {
           titleAccent={service.titleAccent}
           description={service.heroDescription}
         />
-        <img
-          src={bannerSrc(IMAGEM_DO_SERVICO[service.slug] ?? "servicos")}
-          alt=""
-          width={1600}
-          height={720}
-          className="h-[220px] w-full border-t border-border-sub object-cover object-[72%_center] md:h-[460px]"
+        <Foto
+          name={IMAGEM_DO_SERVICO[service.slug] ?? "servicos"}
+          priority
+          className="h-[220px] w-full border-t border-border-sub md:h-[460px]"
         />
 
         <ServiceSections sections={service.sections} />

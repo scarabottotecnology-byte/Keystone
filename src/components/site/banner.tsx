@@ -1,8 +1,29 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { fotoUrl } from "./fotos";
 
-/** Ilustrações em public/banners, geradas por scripts/gerar_banners.py. */
-export const bannerSrc = (name: string) => `/banners/${name}.svg`;
+/** Foto do Pexels; a ilustração em public/banners aparece se a foto não carregar. */
+export function Foto({
+  name,
+  className,
+  priority = false,
+}: {
+  name: string;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <img
+      src={fotoUrl(name)}
+      alt=""
+      width={1600}
+      height={720}
+      loading={priority ? "eager" : "lazy"}
+      style={{ background: `url(/banners/${name}.svg) center / cover` }}
+      className={`object-cover brightness-[.85] ${className ?? ""}`}
+    />
+  );
+}
 
 /** Faixa com ilustração: texto à esquerda no computador, abaixo da imagem no celular. */
 export function Banner({
@@ -24,13 +45,14 @@ export function Banner({
 }) {
   return (
     <section className="relative border-y border-border-sub bg-navy">
-      <img
-        src={bannerSrc(image)}
-        alt=""
-        width={1600}
-        height={720}
-        loading={priority ? "eager" : "lazy"}
-        className="aspect-[4/3] w-full object-cover object-[72%_center] md:absolute md:inset-0 md:aspect-auto md:h-full"
+      <Foto
+        name={image}
+        priority={priority}
+        className="aspect-[4/3] w-full md:absolute md:inset-0 md:aspect-auto md:h-full"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 hidden bg-gradient-to-r from-navy from-30% via-navy/85 via-50% to-navy/10 md:block"
       />
       <div className="relative mx-auto max-w-[1400px] px-8 py-10 md:py-28">
         <div className="md:max-w-[46%]">

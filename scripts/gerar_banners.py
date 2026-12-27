@@ -211,9 +211,7 @@ BANNERS = {
 
 if __name__ == "__main__":
     import cairosvg
-    os.makedirs("public/banners/og", exist_ok=True)
+    os.makedirs("public/banners", exist_ok=True)
     for name, (fn, ox, oy) in BANNERS.items():
         data = svg(fn, ox, oy, name=name)
         open(f"public/banners/{name}.svg", "w").write(data)
-        # Versão PNG para o compartilhamento em redes (og:image não aceita SVG).
-        cairosvg.svg2png(bytestring=data.encode(), write_to=f"public/banners/og/{name}.png", output_width=1200)
