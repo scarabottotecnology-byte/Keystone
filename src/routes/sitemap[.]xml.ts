@@ -5,9 +5,8 @@ import { servicesEn } from "@/content/services.en";
 import { absoluteUrl } from "@/lib/site";
 
 // Gerado a cada pedido a partir do conteúdo: serviço ou artigo novo entra no
-// sitemap sem ninguém lembrar de editar um arquivo. Ferramentas internas
-// (login, calendário de social media) e a política de privacidade (noindex)
-// ficam de fora de propósito: sitemap só lista o que deve ser indexado.
+// sitemap sem ninguém lembrar de editar um arquivo. A política de privacidade (noindex) fica
+// de fora de propósito: sitemap só lista o que deve ser indexado.
 const PAGINAS = [
   "/",
   "/servicos",

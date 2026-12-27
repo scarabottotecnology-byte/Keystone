@@ -31,17 +31,9 @@ function FerramentasPage() {
       <main className="mx-auto max-w-[1200px] px-8 py-16">
         {/* Hero da página de ferramentas */}
         <div className="mb-16 border-b border-border-sub pb-16">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
-              Ferramentas de Decisão de Capital
-            </span>
-            <Link
-              to="/ferramentas/social"
-              className="text-[11px] uppercase tracking-[0.2em] text-cream-mute hover:text-gold"
-            >
-              Calendário Social Media →
-            </Link>
-          </div>
+          <span className="text-[11px] uppercase tracking-[0.3em] text-gold">
+            Ferramentas de Decisão de Capital
+          </span>
           <h1 className="mt-5 font-display text-5xl font-light leading-[1.05] text-cream md:text-6xl">
             Cálculos rápidos para
             <br />

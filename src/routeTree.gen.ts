@@ -30,8 +30,6 @@ import { Route as EnMethodologyRouteImport } from './routes/en.methodology'
 import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
 import { Route as EnSwitchingRouteImport } from './routes/en.switching'
 import { Route as FerramentasIndexRouteImport } from './routes/ferramentas.index'
-import { Route as FerramentasLoginRouteImport } from './routes/ferramentas.login'
-import { Route as FerramentasSocialRouteImport } from './routes/ferramentas.social'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosSlugRouteImport } from './routes/servicos.$slug'
 import { Route as EnServicesIndexRouteImport } from './routes/en.services.index'
@@ -142,16 +140,6 @@ const FerramentasIndexRoute = FerramentasIndexRouteImport.update({
   path: '/',
   getParentRoute: () => FerramentasRoute,
 } as any)
-const FerramentasLoginRoute = FerramentasLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => FerramentasRoute,
-} as any)
-const FerramentasSocialRoute = FerramentasSocialRouteImport.update({
-  id: '/social',
-  path: '/social',
-  getParentRoute: () => FerramentasRoute,
-} as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
   id: '/servicos/',
   path: '/servicos/',
@@ -192,8 +180,6 @@ export interface FileRoutesByFullPath {
   '/en/methodology': typeof EnMethodologyRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/switching': typeof EnSwitchingRoute
-  '/ferramentas/login': typeof FerramentasLoginRoute
-  '/ferramentas/social': typeof FerramentasSocialRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
@@ -219,8 +205,6 @@ export interface FileRoutesByTo {
   '/en/methodology': typeof EnMethodologyRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/switching': typeof EnSwitchingRoute
-  '/ferramentas/login': typeof FerramentasLoginRoute
-  '/ferramentas/social': typeof FerramentasSocialRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog': typeof BlogIndexRoute
   '/en': typeof EnIndexRoute
@@ -249,8 +233,6 @@ export interface FileRoutesById {
   '/en/methodology': typeof EnMethodologyRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/switching': typeof EnSwitchingRoute
-  '/ferramentas/login': typeof FerramentasLoginRoute
-  '/ferramentas/social': typeof FerramentasSocialRoute
   '/servicos/$slug': typeof ServicosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
@@ -280,8 +262,6 @@ export interface FileRouteTypes {
     | '/en/methodology'
     | '/en/privacy'
     | '/en/switching'
-    | '/ferramentas/login'
-    | '/ferramentas/social'
     | '/servicos/$slug'
     | '/blog/'
     | '/en/'
@@ -307,8 +287,6 @@ export interface FileRouteTypes {
     | '/en/methodology'
     | '/en/privacy'
     | '/en/switching'
-    | '/ferramentas/login'
-    | '/ferramentas/social'
     | '/servicos/$slug'
     | '/blog'
     | '/en'
@@ -336,8 +314,6 @@ export interface FileRouteTypes {
     | '/en/methodology'
     | '/en/privacy'
     | '/en/switching'
-    | '/ferramentas/login'
-    | '/ferramentas/social'
     | '/servicos/$slug'
     | '/blog/'
     | '/en/'
@@ -521,20 +497,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FerramentasIndexRouteImport
       parentRoute: typeof FerramentasRoute
     }
-    '/ferramentas/login': {
-      id: '/ferramentas/login'
-      path: '/login'
-      fullPath: '/ferramentas/login'
-      preLoaderRoute: typeof FerramentasLoginRouteImport
-      parentRoute: typeof FerramentasRoute
-    }
-    '/ferramentas/social': {
-      id: '/ferramentas/social'
-      path: '/social'
-      fullPath: '/ferramentas/social'
-      preLoaderRoute: typeof FerramentasSocialRouteImport
-      parentRoute: typeof FerramentasRoute
-    }
     '/servicos/': {
       id: '/servicos/'
       path: '/servicos'
@@ -579,14 +541,10 @@ const BlogRouteChildren: BlogRouteChildren = {
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
 interface FerramentasRouteChildren {
-  FerramentasLoginRoute: typeof FerramentasLoginRoute
-  FerramentasSocialRoute: typeof FerramentasSocialRoute
   FerramentasIndexRoute: typeof FerramentasIndexRoute
 }
 
 const FerramentasRouteChildren: FerramentasRouteChildren = {
-  FerramentasLoginRoute: FerramentasLoginRoute,
-  FerramentasSocialRoute: FerramentasSocialRoute,
   FerramentasIndexRoute: FerramentasIndexRoute,
 }
 
