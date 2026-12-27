@@ -54,6 +54,8 @@ function redirectToCanonicalHost(request: Request): Response | undefined {
 // leva para a página mais próxima em vez de um 404.
 const REMOVED_PATHS: Record<string, string> = {
   "/cases": "/metodologias",
+  "/ferramentas/login": "/ferramentas",
+  "/ferramentas/social": "/ferramentas",
   "/contabilidade-santo-andre": "/contabilidade-online",
 };
 
